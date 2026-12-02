@@ -94,22 +94,30 @@ Contratação por órgão público (plano Institucional): exige processo de cont
 
 ## 7. Marca e domínio
 
+- Busca de anterioridade no **INPI** feita em 01/12/2026: "ZELO" isolado foi indeferido na classe 45 (proc. 919109675) e há marcas "Zelo" compostas em vigor; na classe 42 há dois pedidos "ZELO" anteriores (941942899 e 944183816). Se depositar, usar marca composta ou mista.
 - Busca de anterioridade no **INPI** antes de investir em marca. "Zelo" é palavra comum e pode ter registros anteriores. Classes: 42 (software/plataforma) e 45 (serviços jurídicos).
 - Depositar o pedido logo (protege desde o depósito).
 - Registrar domínio no Registro.br (ex.: zelo.adv.br para a sociedade, que exige advogado inscrito; e um .com.br para a plataforma).
 
 ## 8. Documentos que faltam
 
-- [ ] Contrato de honorários padrão (escopo por fase: análise, defesa, recurso; êxito opcional dentro dos limites da OAB).
+- [x] Contrato de honorários padrão (escopo por fase: análise, defesa, recurso; êxito opcional dentro dos limites da OAB). Modelo redigido em 01/12/2026, fora do repositório.
 - [ ] Termo de uso da plataforma assinado no cadastro (já existe versão no site).
-- [ ] Procuração padrão para atuar no TCU/TCEs.
-- [ ] Termo de confidencialidade para equipe e parceiros.
+- [x] Procuração padrão para atuar no TCU/TCEs. Modelo redigido em 01/12/2026.
+- [x] Termo de confidencialidade para equipe e parceiros. Modelo redigido em 01/12/2026.
 - [ ] Contrato entre a legaltech e a sociedade de advogados (licença de uso do software, sem participação em honorários).
 
 ## 9. Pagamento
 
 - Gateway com recorrência e PIX (ex.: Asaas, Pagar.me, Mercado Pago, Stripe). O Asaas já emite NFS-e e cobra boleto/PIX recorrente, prático para começar.
 - Conta bancária PJ separada para cada entidade.
+
+## Status em 01/12/2026
+
+- Site no ar e indexado no Google (Search Console verificado, sitemap reenviado em 01/12/2026).
+- Contato: e-mail lifecompany@lifecompany.app.br (Zoho, MX ativo) e WhatsApp.
+- Modelos de contrato, procuração e confidencialidade prontos.
+- Pendente com o titular: inscrição municipal de autônomo (ISS), carnê-leão e consulta à OAB-BA sobre impedimentos.
 
 ## Ordem sugerida até sexta
 

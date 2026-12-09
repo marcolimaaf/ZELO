@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Zelo · Estúdio</title>
+<title>Estúdio · Marco Antonio Lima</title>
 <meta name="theme-color" content="#0E0F12">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,7 +134,7 @@ button{cursor:pointer;background:none;border:0}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C2361F"/><path d="M21 22h22L21 42h22" fill="none" stroke="#F2EDE3" stroke-width="4"/></svg><b>Zelo<i>.</i></b><span>Estúdio</span></a>
+  <a class="brand" href="../"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C2361F"/><text x="32" y="39.6" text-anchor="middle" font-family="'Bodoni Moda',Didot,'Times New Roman',serif" font-size="21" font-weight="600" letter-spacing="-.6" fill="#F2EDE3">ML</text></svg><b>M. A. Lima</b><span>Estúdio</span></a>
   <div class="actions">
     <button class="btn hide-m" id="b-novo">Novo caso</button>
     <button class="btn hide-m" id="b-print">PDF</button>
@@ -240,7 +240,7 @@ button{cursor:pointer;background:none;border:0}
 
 <script src="../assets/acervo.js"></script>
 <script>
-const A=window.ZELO_ACERVO;
+const A=window.ACERVO;
 const TRIB=["TCU","TCDF","TCE-AC","TCE-AL","TCE-AM","TCE-AP","TCE-BA","TCE-CE","TCE-ES","TCE-GO","TCE-MA","TCE-MG","TCE-MS","TCE-MT","TCE-PA","TCE-PB","TCE-PE","TCE-PI","TCE-PR","TCE-RJ","TCE-RN","TCE-RO","TCE-RR","TCE-RS","TCE-SC","TCE-SE","TCE-SP","TCE-TO","TCM-BA","TCM-GO","TCM-PA","TCM-RJ","TCM-SP"];
 const ETAPAS=[["preliminar","Preliminares"],["prejudicial","Prejudiciais de mérito"],["merito","Mérito"],["subsidiaria","Pedidos subsidiários"]];
 const T=Object.fromEntries(A.teses.map(t=>[t.id,t])),N=Object.fromEntries(A.normas.map(n=>[n.id,n]));
@@ -406,7 +406,7 @@ p{margin:0 0 10pt;text-indent:2.5cm}.ni,.proc,.titulo,.ass{text-indent:0}.ender{
 h2{font-size:12pt;text-transform:uppercase;margin:18pt 0 8pt}h3{font-size:12pt;margin:12pt 0 6pt}.titulo{text-align:center;font-weight:bold;font-size:13pt;margin:18pt 0}
 .ass{text-align:center}.ph{background:yellow}.cf{color:#B00000;font-family:Arial;font-size:9pt}.rubrica{color:#B00000;font-family:Arial;font-size:9pt;border:1px dashed #B00000;padding:4pt}</style></head><body>${body}</body></html>`;
   const blob=new Blob(['﻿',html],{type:'application/msword'});const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=`minuta-${(S.numero||S.responsavel||'zelo').replace(/[^\w.-]+/g,'-').toLowerCase()}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Minuta baixada')};
+  a.href=URL.createObjectURL(blob);a.download=`minuta-${(S.numero||S.responsavel||'minuta').replace(/[^\w.-]+/g,'-').toLowerCase()}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Minuta baixada')};
 $('#b-novo').onclick=()=>{if(confirm('Começar um caso novo? O caso atual será apagado deste navegador.')){S=BLANK();$$('[data-k]').forEach(el=>el.value=S[el.dataset.k]??'');renderAchados();renderGat();renderTeses();update()}};
 
 /* ---------- tabs ---------- */

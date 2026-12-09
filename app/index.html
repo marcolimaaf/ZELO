@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Zelo · Área do cliente</title>
+<title>Área do cliente · Marco Antonio Lima, Advogado</title>
 <meta name="description" content="Seus processos no Tribunal de Contas, com prazos, documentos e recursos.">
 <meta name="theme-color" content="#0E0F12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Zelo">
+<meta name="apple-mobile-web-app-title" content="M. A. Lima">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -28,8 +28,8 @@ button{cursor:pointer;background:none;border:0}
 header.top{position:sticky;top:0;z-index:20;padding:calc(14px + var(--st)) 18px 12px;background:rgba(14,15,18,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--paper)}
 .brand svg{width:26px;height:26px}
-.brand b{font-family:var(--serif);font-weight:600;font-size:21px}
-.brand b i{color:var(--lacre);font-style:normal}
+.brand b{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.05;display:flex;flex-direction:column}
+.brand b small{font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.32em;color:var(--brass);margin-top:3px}
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;font-size:18px}
 main{padding:18px}
 .view{display:none;animation:in .35s ease}
@@ -118,8 +118,8 @@ nav.tabs button.on svg{stroke:var(--lacre-hot)}
 <div class="app">
   <header class="top">
     <a class="brand" href="../" aria-label="Voltar ao site">
-      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C2361F"/><path d="M21 22h22L21 42h22" fill="none" stroke="#F2EDE3" stroke-width="4"/></svg>
-      <b>Zelo<i>.</i></b>
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C2361F"/><text x="32" y="39.6" text-anchor="middle" font-family="'Bodoni Moda',Didot,'Times New Roman',serif" font-size="21" font-weight="600" letter-spacing="-.6" fill="#F2EDE3">ML</text></svg>
+      <b>Marco Antonio Lima<small>Advogado</small></b>
     </a>
     <button class="icon-btn" id="btn-install" aria-label="Instalar no celular" title="Instalar no celular">⤓</button>
   </header>
@@ -134,7 +134,7 @@ nav.tabs button.on svg{stroke:var(--lacre-hot)}
       <div id="lista"></div>
       <div class="card install" id="install-card">
         <span class="tag">Dica</span>
-        <p class="ttl">Coloque o Zelo na tela inicial</p>
+        <p class="ttl">Coloque a área do cliente na tela inicial</p>
         <p class="sub" id="install-txt">No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”. No Android: menu ⋮ e “Instalar aplicativo”.</p>
       </div>
     </section>
@@ -332,7 +332,7 @@ function detalhe(id){
   $('#d-edit').onclick=()=>novo(id);
   $('#d-del').onclick=()=>{if(confirm('Excluir este processo deste aparelho?')){DB.proc=DB.proc.filter(x=>x.id!==id);save();closeSheet();render();toast('Processo excluído')}};
   $('#d-send').onclick=()=>pedir('Análise do processo',p);
-  $('#d-share').onclick=async()=>{const t=resumo(p);if(navigator.share){try{await navigator.share({title:'Processo · Zelo',text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);toast('Resumo copiado')}catch(e){toast('Não foi possível copiar')}}};
+  $('#d-share').onclick=async()=>{const t=resumo(p);if(navigator.share){try{await navigator.share({title:'Processo no Tribunal de Contas',text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);toast('Resumo copiado')}catch(e){toast('Não foi possível copiar')}}};
 }
 function resumo(p){const s=status(p);return `Tribunal: ${p.trib}\nProcesso: ${p.num||'(sem número)'}\nTipo: ${p.tipo}\nComunicação: ${p.com}\nCiência: ${br(parse(p.ciencia))}\nPrazo: ${p.dias} dias, vence ${br(s.v)}\nDocumentos reunidos: ${docsDone(p)} de ${p.docs.length}\n${p.obs?'Anotações: '+p.obs:''}`}
 
@@ -345,8 +345,8 @@ function pedir(servico,p){
     openSheet(`<p class="eyebrow">Solicitar</p><h1 class="t" style="font-size:26px">${esc(servico)}</h1><div class="field"><label>Sobre qual processo?</label><select id="ps">${opts}<option value="">Outro / ainda não cadastrado</option></select></div><button class="btn btn-lacre" id="pgo">Continuar no e-mail</button>`);
     $('#pgo').onclick=()=>{const id=$('#ps').value;closeSheet();mail(servico,DB.proc.find(x=>x.id===id))};return}
   mail(servico,p)}
-function mail(servico,p){const body=`Olá, equipe Zelo.\n\nGostaria de: ${servico}.\n\n${p?resumo(p):'Tribunal:\nProcesso:\nData da ciência:\nResumo:'}\n\nNome:\nCargo:\nTelefone:`;
-  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Zelo · '+servico+(p?' · '+p.trib+' '+(p.num||''):''))}&body=${encodeURIComponent(body)}`}
+function mail(servico,p){const body=`Olá, Dr. Marco.\n\nGostaria de: ${servico}.\n\n${p?resumo(p):'Tribunal:\nProcesso:\nData da ciência:\nResumo:'}\n\nNome:\nCargo:\nTelefone:`;
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(servico+(p?' · '+p.trib+' '+(p.num||''):''))}&body=${encodeURIComponent(body)}`}
 
 /* ---------- recursos ---------- */
 const RECS={contas:[
@@ -377,7 +377,7 @@ $('#wipe').onclick=()=>{if(confirm('Apagar todos os processos salvos neste apare
 /* ---------- instalação ---------- */
 let deferred=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install-txt').textContent='Toque no botão ⤓ lá em cima para instalar.'});
-$('#btn-install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else if(standalone){toast('O Zelo já está instalado')}else{go('inicio');$('#install-card').scrollIntoView({behavior:'smooth'})}};
+$('#btn-install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else if(standalone){toast('A área do cliente já está instalada')}else{go('inicio');$('#install-card').scrollIntoView({behavior:'smooth'})}};
 if(!standalone)$('#install-card').classList.add('on');else $('#btn-install').style.display='none';
 
 const start=(location.hash||'#inicio').slice(1);go(['inicio','prazos','recursos','equipe'].includes(start)?start:'inicio');

@@ -1,5 +1,5 @@
 /*
- * Acervo técnico
+ * ZELO · Acervo técnico
  * Base de normas, teses e modelos usada pelo Estúdio para montar minutas.
  *
  * Convenções
@@ -10,7 +10,7 @@
  * - Referências ao TCU (Lei 8.443/1992, RI-TCU, resoluções) valem para o TCU.
  *   TCEs e TCMs têm leis orgânicas próprias: o Estúdio avisa quando o tribunal não é o TCU.
  */
-window.ACERVO = {
+window.ZELO_ACERVO = {
   versao: "2026.11.25",
 
   /* ------------------------------------------------------------------ NORMAS */

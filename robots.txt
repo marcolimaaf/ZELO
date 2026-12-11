@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /estudio/
 
-Sitemap: https://marcolimaaf.github.io/ZELO/sitemap.xml
+Sitemap: https://zelodefesa.com.br/sitemap.xml

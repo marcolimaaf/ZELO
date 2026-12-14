@@ -178,7 +178,7 @@
       `<nav class="hdr-nav" aria-label="Principal">${NAV.map(([h, t, k]) => `<a class="n${k === ativo ? ' ativo' : ''}" href="${h}">${t}</a>`).join('')}` +
       `<button class="btn btn-fantasma btn-sm" data-abrir-login>Entrar</button><a class="btn btn-coral btn-sm" href="cadastro.html">Cadastre-se grátis</a>` +
       `<button class="hdr-menu" aria-label="Abrir menu" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div>` +
-      `<div class="gaveta" data-gaveta>${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="swappoints.html">SwapPoints</a><a href="garantias.html">Garantias</a><a href="selecao.html">SWAP Seleção</a><a href="destinos.html">Destinos</a><a href="ajuda.html">Central de ajuda</a><a href="painel.html">Meu painel (prévia)</a><a href="cadastro.html" class="btn btn-coral btn-bloco" style="margin-top:18px;border:0;color:#fff">Cadastre-se grátis</a></div>`;
+      `<div class="gaveta" data-gaveta>${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="swappoints.html">SwapPoints</a><a href="garantias.html">Garantias</a><a href="selecao.html">SWAP Seleção</a><a href="destinos.html">Destinos</a><a href="ajuda.html">Central de ajuda</a><a href="painel.html">Meu painel (prévia)</a><a href="#" data-abrir-login>Entrar</a><a href="cadastro.html" class="btn btn-coral btn-bloco" style="margin-top:18px;border:0;color:#fff">Cadastre-se grátis</a></div>`;
   }
   const SOCIAL = {
     instagram: '<path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.5c-2.6 0-2.9 0-3.9.1C4.6 2.7 2.7 4.6 2.6 8.1c-.1 1-.1 1.3-.1 3.9s0 2.9.1 3.9c.1 3.5 2 5.4 5.5 5.5 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.5-.1 5.4-2 5.5-5.5.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.1-3.5-2-5.4-5.5-5.5-1-.1-1.3-.1-3.9-.1z"/>',
@@ -272,7 +272,7 @@
     document.addEventListener('click', (e) => {
       const f = e.target.closest('[data-fav]');
       if (f) { e.preventDefault(); const on = SWAP.toggleFav(f.dataset.fav); f.classList.toggle('on', on); f.setAttribute('aria-pressed', on); return; }
-      if (e.target.closest('[data-abrir-login]')) { modal.classList.add('aberto'); modal.querySelector('input').focus(); return; }
+      if (e.target.closest('[data-abrir-login]')) { e.preventDefault(); document.querySelector('[data-gaveta]')?.classList.remove('aberta'); modal.classList.add('aberto'); modal.querySelector('input').focus(); return; }
       const mb = e.target.closest('[data-menu]');
       if (mb) { const g = document.querySelector('[data-gaveta]'); const ab = g.classList.toggle('aberta'); mb.setAttribute('aria-expanded', ab); return; }
       const tr = e.target.closest('[data-trilho]');

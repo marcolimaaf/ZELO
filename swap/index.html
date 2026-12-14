@@ -2,785 +2,210 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SWAP — Troque sua casa. Descubra o mundo.</title>
-<meta name="description" content="SWAP conecta pessoas que querem trocar de casa nas férias. Sem aluguel, sem hotel. Sua casa é o seu passaporte.">
-<meta name="claude:search" content="SWAP is a home exchange platform landing page. It shows a hero section, how-it-works steps, trust and safety features, app mockups showing phone screens, featured Brazilian destinations, and a waitlist signup form. Modern startup aesthetic with teal and coral accents.">
-<meta name="theme-color" content="#0B6E5F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --teal:#0B6E5F;
-  --teal-dark:#085549;
-  --teal-light:#0D8B76;
-  --coral:#FF6347;
-  --coral-soft:#FF7F6B;
-  --gold:#E8B960;
-  --dark:#111827;
-  --dark-2:#1F2937;
-  --gray:#6B7280;
-  --gray-light:#9CA3AF;
-  --light:#F7F5F2;
-  --white:#FFFFFF;
-  --sand:#F0EDE8;
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --max:1200px;
-  --radius:16px;
-  --radius-sm:10px;
-  --shadow:0 4px 24px rgba(0,0,0,.08);
-  --shadow-lg:0 12px 48px rgba(0,0,0,.12);
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--dark);background:var(--white);line-height:1.6;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
-.container{max-width:var(--max);margin:0 auto;padding:0 24px}
-
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:all .3s}
-nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 8px rgba(0,0,0,.06);padding:14px 0}
-nav .container{display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:var(--sans);font-weight:900;font-size:28px;letter-spacing:6px;color:var(--teal)}
-nav.scrolled .logo{color:var(--teal)}
-.nav-links{display:flex;gap:32px;align-items:center}
-.nav-links a{font-size:14px;font-weight:500;color:var(--dark-2);opacity:.7;transition:opacity .2s}
-.nav-links a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border-radius:50px;font-size:14px;font-weight:600;transition:all .25s}
-.btn-primary{background:var(--teal);color:var(--white)}
-.btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(11,110,95,.3)}
-.btn-coral{background:var(--coral);color:var(--white)}
-.btn-coral:hover{background:#e5553d;transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,99,71,.3)}
-.btn-outline{border:2px solid var(--teal);color:var(--teal)}
-.btn-outline:hover{background:var(--teal);color:var(--white)}
-.btn-lg{padding:16px 40px;font-size:16px}
-.nav-cta{padding:10px 24px;font-size:13px}
-
-/* ── HERO ── */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#f7f5f2 0%,#e8f4f0 50%,#fdf2ef 100%)}
-.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(11,110,95,.08),transparent 70%);pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-10%;left:-5%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,99,71,.06),transparent 70%);pointer-events:none}
-.hero .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding-top:100px;padding-bottom:60px;position:relative;z-index:1}
-.hero-content{max-width:560px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:50px;background:rgba(11,110,95,.08);color:var(--teal);font-size:13px;font-weight:600;margin-bottom:24px;letter-spacing:.5px}
-.hero-badge span{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.hero h1{font-family:var(--serif);font-size:clamp(40px,5.5vw,64px);line-height:1.1;color:var(--dark);margin-bottom:20px}
-.hero h1 em{font-style:italic;color:var(--teal)}
-.hero p{font-size:18px;color:var(--gray);line-height:1.7;margin-bottom:36px;max-width:480px}
-.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px}
-.hero-stats{display:flex;gap:40px}
-.hero-stat{text-align:left}
-.hero-stat strong{display:block;font-size:28px;font-weight:800;color:var(--dark)}
-.hero-stat span{font-size:13px;color:var(--gray);font-weight:500}
-
-.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
-.hero-cards{position:relative;width:100%;max-width:480px;height:420px}
-.house-card{position:absolute;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}
-.house-card:hover{transform:scale(1.02)}
-.hc-1{width:260px;top:0;left:0;z-index:2;transform:rotate(-3deg)}
-.hc-2{width:240px;top:40px;right:0;z-index:3;transform:rotate(2deg)}
-.hc-3{width:220px;bottom:0;left:50%;transform:translateX(-50%) rotate(-1deg);z-index:1}
-.house-card-img{height:160px;position:relative;overflow:hidden}
-.house-card-img .hci{width:100%;height:100%;object-fit:cover}
-.hc-gradient{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,.3))}
-.hc-location{position:absolute;bottom:8px;left:12px;color:white;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
-.house-card-body{padding:14px}
-.house-card-body h4{font-size:14px;font-weight:700;margin-bottom:4px}
-.house-card-body p{font-size:12px;color:var(--gray)}
-.swap-arrow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;width:64px;height:64px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(255,99,71,.4);animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-8px)}}
-.swap-arrow svg{width:28px;height:28px;fill:white}
-
-/* ── SECTION SHARED ── */
-section{padding:100px 0}
-.section-label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
-.section-label::before{content:'';width:24px;height:2px;background:var(--teal);border-radius:1px}
-.section-title{font-family:var(--serif);font-size:clamp(32px,4vw,48px);line-height:1.2;color:var(--dark);margin-bottom:16px}
-.section-subtitle{font-size:17px;color:var(--gray);max-width:560px;line-height:1.7}
-.section-header{text-align:center;margin-bottom:64px}
-.section-header .section-subtitle{margin:0 auto}
-
-/* ── HOW IT WORKS ── */
-.how{background:var(--light)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.step{background:var(--white);border-radius:var(--radius);padding:40px 32px;position:relative;transition:transform .3s,box-shadow .3s}
-.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.step-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:20px}
-.step h3{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--dark)}
-.step p{font-size:15px;color:var(--gray);line-height:1.7}
-.step-icon{position:absolute;top:32px;right:32px;width:40px;height:40px;opacity:.15}
-
-/* ── TRUST ── */
-.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.trust-card{padding:32px;border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);background:var(--white);transition:all .3s}
-.trust-card:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(11,110,95,.08)}
-.trust-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:24px}
-.ti-teal{background:rgba(11,110,95,.08);color:var(--teal)}
-.ti-coral{background:rgba(255,99,71,.08);color:var(--coral)}
-.ti-gold{background:rgba(232,185,96,.12);color:#C49A30}
-.ti-dark{background:rgba(17,24,39,.06);color:var(--dark)}
-.trust-card h3{font-size:18px;font-weight:700;margin-bottom:8px}
-.trust-card p{font-size:14px;color:var(--gray);line-height:1.7}
-
-/* ── POINTS SYSTEM ── */
-.points{background:var(--dark);color:var(--white);position:relative;overflow:hidden}
-.points::before{content:'';position:absolute;top:0;right:0;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(11,110,95,.3),transparent 70%)}
-.points .section-label{color:var(--coral)}
-.points .section-label::before{background:var(--coral)}
-.points .section-title{color:var(--white)}
-.points .section-subtitle{color:rgba(255,255,255,.6)}
-.points-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.points-visual{position:relative}
-.point-flow{display:flex;flex-direction:column;gap:20px}
-.pf-step{display:flex;align-items:center;gap:16px;padding:20px 24px;background:rgba(255,255,255,.06);border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.08);transition:all .3s}
-.pf-step:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15)}
-.pf-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.pf-icon-teal{background:rgba(11,110,95,.3)}
-.pf-icon-coral{background:rgba(255,99,71,.3)}
-.pf-icon-gold{background:rgba(232,185,96,.3)}
-.pf-text h4{font-size:15px;font-weight:600;margin-bottom:4px}
-.pf-text p{font-size:13px;color:rgba(255,255,255,.5)}
-.pf-arrow{text-align:center;font-size:20px;color:rgba(255,255,255,.2)}
-
-/* ── APP MOCKUP ── */
-.app-section{background:linear-gradient(180deg,var(--light) 0%,var(--white) 100%)}
-.app-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.app-phones{display:flex;gap:24px;justify-content:center;perspective:1000px}
-.phone{width:260px;border-radius:36px;background:var(--dark);padding:12px;box-shadow:var(--shadow-lg),0 0 0 1px rgba(255,255,255,.1) inset;position:relative}
-.phone-2{transform:translateY(40px)}
-.phone-screen{border-radius:26px;overflow:hidden;background:var(--white);aspect-ratio:9/19.5}
-.phone-notch{width:100px;height:24px;background:var(--dark);border-radius:0 0 16px 16px;margin:0 auto;position:relative;z-index:2;margin-top:-1px}
-.ps-header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;background:var(--white);border-bottom:1px solid rgba(0,0,0,.06)}
-.ps-header h5{font-size:15px;font-weight:700}
-.ps-header .ps-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--coral))}
-.ps-search{margin:12px 16px;padding:10px 14px;border-radius:12px;background:var(--light);display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray)}
-.ps-tabs{display:flex;gap:0;margin:0 16px 12px;border-radius:10px;background:var(--light);padding:3px}
-.ps-tab{flex:1;text-align:center;padding:8px;border-radius:8px;font-size:11px;font-weight:600;color:var(--gray)}
-.ps-tab.active{background:var(--white);color:var(--dark);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.ps-card{margin:0 16px 10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
-.ps-card-img{height:100px;position:relative;overflow:hidden}
-.ps-card-img-bg{width:100%;height:100%;object-fit:cover}
-.ps-card-badge{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);color:white;font-size:9px;font-weight:600}
-.ps-card-pts{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:6px;background:var(--teal);color:white;font-size:9px;font-weight:700}
-.ps-card-body{padding:10px 12px}
-.ps-card-body h6{font-size:12px;font-weight:700;margin-bottom:2px}
-.ps-card-body .ps-loc{font-size:10px;color:var(--gray);display:flex;align-items:center;gap:3px}
-.ps-card-body .ps-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.ps-card-body .ps-feat{font-size:9px;color:var(--gray-light);display:flex;gap:8px}
-.ps-card-body .ps-rating{font-size:10px;font-weight:600;color:var(--gold)}
-
-.ps2-profile{text-align:center;padding:20px 16px 12px}
-.ps2-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;font-weight:700}
-.ps2-name{font-size:16px;font-weight:700;margin-bottom:2px}
-.ps2-loc{font-size:12px;color:var(--gray)}
-.ps2-verified{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:50px;background:rgba(11,110,95,.08);color:var(--teal);font-size:10px;font-weight:600;margin-top:8px}
-.ps2-stats{display:flex;justify-content:center;gap:24px;padding:16px;margin:12px 16px;border-radius:12px;background:var(--light)}
-.ps2-stat{text-align:center}
-.ps2-stat strong{display:block;font-size:18px;font-weight:800;color:var(--dark)}
-.ps2-stat span{font-size:10px;color:var(--gray)}
-.ps2-home{margin:0 16px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
-.ps2-home-img{height:90px;position:relative;overflow:hidden}
-.ps2-home-img-bg{width:100%;height:100%;object-fit:cover}
-.ps2-home-body{padding:10px 12px}
-.ps2-home-body h6{font-size:12px;font-weight:700;margin-bottom:2px}
-.ps2-home-body p{font-size:10px;color:var(--gray)}
-.ps2-btn{margin:12px 16px;padding:12px;border-radius:12px;background:var(--coral);color:white;text-align:center;font-size:13px;font-weight:700}
-
-/* ── DESTINATIONS ── */
-.dest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.dest-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;cursor:pointer;transition:transform .3s}
-.dest-card:hover{transform:scale(1.02)}
-.dest-card:hover .dest-bg{transform:scale(1.08)}
-.dest-bg{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.dest-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
-.dest-overlay h3{color:white;font-size:18px;font-weight:700;margin-bottom:4px}
-.dest-overlay p{color:rgba(255,255,255,.7);font-size:13px}
-.dest-overlay .dest-count{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:50px;background:rgba(255,255,255,.15);backdrop-filter:blur(4px);color:white;font-size:11px;font-weight:600;margin-top:8px;width:fit-content}
-
-/* ── CTA ── */
-.cta-section{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);color:var(--white);text-align:center;position:relative;overflow:hidden}
-.cta-section::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,99,71,.15),transparent 70%)}
-.cta-section .section-title{color:var(--white);margin-bottom:12px}
-.cta-section p{color:rgba(255,255,255,.7);font-size:17px;max-width:500px;margin:0 auto 36px}
-.waitlist-form{display:flex;gap:12px;max-width:480px;margin:0 auto 20px;position:relative;z-index:1}
-.waitlist-form input{flex:1;padding:16px 20px;border-radius:50px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:var(--white);font-size:15px;font-family:var(--sans);outline:none;transition:border-color .2s}
-.waitlist-form input::placeholder{color:rgba(255,255,255,.5)}
-.waitlist-form input:focus{border-color:rgba(255,255,255,.5)}
-.waitlist-form .btn-coral{padding:16px 32px;white-space:nowrap}
-.cta-note{font-size:13px;color:rgba(255,255,255,.5)}
-
-/* ── FOOTER ── */
-footer{background:var(--dark);color:rgba(255,255,255,.6);padding:60px 0 30px}
-.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
-.footer-brand .logo{color:var(--white);margin-bottom:12px;display:block}
-.footer-brand p{font-size:14px;line-height:1.7;max-width:280px}
-.footer-col h4{color:var(--white);font-size:14px;font-weight:700;margin-bottom:16px}
-.footer-col a{display:block;font-size:14px;margin-bottom:10px;transition:color .2s}
-.footer-col a:hover{color:var(--white)}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.footer-social{display:flex;gap:16px}
-.footer-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:background .2s}
-.footer-social a:hover{background:rgba(255,255,255,.12)}
-.footer-social svg{width:16px;height:16px;fill:rgba(255,255,255,.6)}
-
-/* ── RESPONSIVE ── */
-@media(max-width:1024px){
-  .hero .container{grid-template-columns:1fr;text-align:center}
-  .hero-content{max-width:100%}
-  .hero p{margin-left:auto;margin-right:auto}
-  .hero-ctas{justify-content:center}
-  .hero-stats{justify-content:center}
-  .hero-visual{margin-top:40px}
-  .steps{grid-template-columns:1fr}
-  .trust-grid{grid-template-columns:1fr}
-  .points-layout{grid-template-columns:1fr}
-  .app-layout{grid-template-columns:1fr}
-  .app-phones{flex-wrap:wrap}
-  .phone-2{transform:none}
-  .dest-grid{grid-template-columns:repeat(2,1fr)}
-  .footer-top{grid-template-columns:1fr 1fr}
-}
-@media(max-width:640px){
-  section{padding:60px 0}
-  .nav-links a:not(.nav-cta){display:none}
-  .hero-cards{height:320px}
-  .hc-1{width:200px}
-  .hc-2{width:190px}
-  .hc-3{width:180px}
-  .hero-stats{gap:24px}
-  .dest-grid{grid-template-columns:1fr}
-  .waitlist-form{flex-direction:column}
-  .waitlist-form .btn-coral{width:100%}
-  .footer-top{grid-template-columns:1fr}
-  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
-  .phone{width:220px}
-  .app-phones{gap:16px}
-}
-
-/* ── ANIMATIONS ── */
-.fade-up{opacity:0;transform:translateY(30px);transition:all .6s cubic-bezier(.25,.46,.45,.94)}
-.fade-up.visible{opacity:1;transform:translateY(0)}
-.fade-up.d1{transition-delay:.1s}
-.fade-up.d2{transition-delay:.2s}
-.fade-up.d3{transition-delay:.3s}
-.fade-up.d4{transition-delay:.4s}
-
-/* House card placeholder images */
-.hci-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px;color:white}
-.hci-1{background:linear-gradient(135deg,#2dd4bf,#0d9488)}
-.hci-2{background:linear-gradient(135deg,#fb923c,#f97316)}
-.hci-3{background:linear-gradient(135deg,#818cf8,#6366f1)}
-.ps-img-1{background:linear-gradient(135deg,#34d399,#059669)}
-.ps-img-2{background:linear-gradient(135deg,#f472b6,#ec4899)}
-.ps-img-3{background:linear-gradient(135deg,#60a5fa,#3b82f6)}
-.dest-ph{display:flex;align-items:center;justify-content:center;font-size:48px}
-.dest-ph-1{background:linear-gradient(180deg,#2dd4bf 0%,#0d9488 100%)}
-.dest-ph-2{background:linear-gradient(180deg,#fbbf24 0%,#f59e0b 100%)}
-.dest-ph-3{background:linear-gradient(180deg,#f472b6 0%,#ec4899 100%)}
-.dest-ph-4{background:linear-gradient(180deg,#60a5fa 0%,#3b82f6 100%)}
-
-.go-to-market{background:var(--sand)}
-.gtm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.gtm-card{background:var(--white);border-radius:var(--radius);padding:32px;border:1px solid rgba(0,0,0,.04);transition:all .3s}
-.gtm-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.gtm-phase{display:inline-block;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px}
-.gtm-phase-1{background:rgba(11,110,95,.08);color:var(--teal)}
-.gtm-phase-2{background:rgba(255,99,71,.08);color:var(--coral)}
-.gtm-phase-3{background:rgba(232,185,96,.12);color:#C49A30}
-.gtm-card h3{font-size:18px;font-weight:700;margin-bottom:8px}
-.gtm-card p{font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:12px}
-.gtm-list{list-style:none;padding:0}
-.gtm-list li{font-size:13px;color:var(--gray);padding:4px 0;padding-left:20px;position:relative}
-.gtm-list li::before{content:'';position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;border:2px solid var(--teal)}
-@media(max-width:1024px){.gtm-grid{grid-template-columns:1fr}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWAP · Troca de casas para viajar sem pagar hospedagem</title>
+<meta name="claude:search" content="Site completo da SWAP, uma plataforma brasileira de troca de casas para férias. A home tem busca por destino, vitrine de casas ilustradas, como funciona em três passos, trocas recíprocas e por pontos, programa premium e destinos. Visual verde-mata, coral e areia, no estilo de um marketplace de viagens como HomeExchange ou Airbnb.">
+<meta name="description" content="Troque de casa com outros membros e viaje pelo Brasil sem pagar hospedagem. Trocas ilimitadas com uma assinatura anual. Cadastro gratuito.">
+<meta name="theme-color" content="#0F5C4F">
+<meta property="og:title" content="SWAP · Sua casa é o seu passaporte">
+<meta property="og:description" content="Troca de casas para viajar pelo Brasil sem pagar hospedagem.">
+<meta property="og:image" content="brand/og.png">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
 </head>
 <body>
+<header data-swap-header></header>
+<main>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="container">
-    <a href="#" class="logo">SWAP</a>
-    <div class="nav-links">
-      <a href="#como">Como funciona</a>
-      <a href="#confianca">Confianca</a>
-      <a href="#destinos">Destinos</a>
-      <a href="#waitlist" class="btn btn-primary nav-cta">Entrar na lista</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
 <section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge"><span></span> Em breve</div>
-      <h1>Sua casa e o seu <em>passaporte.</em></h1>
-      <p>Troque sua casa com outras pessoas e viaje pelo Brasil e pelo mundo sem pagar hospedagem. Simples, seguro e sem complicacao.</p>
-      <div class="hero-ctas">
-        <a href="#waitlist" class="btn btn-primary btn-lg">Quero trocar minha casa</a>
-        <a href="#como" class="btn btn-outline btn-lg">Como funciona</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><strong>0 a 100</strong><span>casas no lancamento</span></div>
-        <div class="hero-stat"><strong>100%</strong><span>verificadas</span></div>
-        <div class="hero-stat"><strong>R$ 0</strong><span>de hospedagem</span></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Pré-lançamento · vagas de membro fundador</span>
+      <h1>Sua casa é o seu <em>passaporte</em>.</h1>
+      <p class="lead">Troque de casa com outros membros e viaje pelo Brasil sem pagar hospedagem. Uma assinatura anual, trocas ilimitadas e uma comunidade verificada.</p>
+      <form class="busca" id="busca-hero" role="search">
+        <label><span>Destino</span><input name="q" placeholder="Praia do Rosa, Gramado…" list="destinos-sug"></label>
+        <label><span>Quando</span><input name="quando" placeholder="Qualquer data"></label>
+        <label><span>Pessoas</span><select name="pessoas"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+        <button class="btn btn-coral">Buscar</button>
+      </form>
+      <datalist id="destinos-sug"></datalist>
+      <div class="hero-fatos">
+        <span><i>✓</i>Cadastro gratuito</span>
+        <span><i>✓</i>Trocas ilimitadas por <b data-cfg="precoAnual|brl">R$ 390</b>/ano</span>
+        <span><i>✓</i>Verificação de identidade incluída</span>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-cards">
-        <div class="house-card hc-1">
-          <div class="house-card-img">
-            <div class="hci-placeholder hci-1">&#127965;</div>
-            <div class="hc-gradient"></div>
-            <div class="hc-location">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-              Praia do Rosa, SC
-            </div>
-          </div>
-          <div class="house-card-body">
-            <h4>Casa com vista pro mar</h4>
-            <p>3 quartos &middot; 2 banheiros &middot; Piscina</p>
-          </div>
-        </div>
-        <div class="house-card hc-2">
-          <div class="house-card-img">
-            <div class="hci-placeholder hci-2">&#127958;</div>
-            <div class="hc-gradient"></div>
-            <div class="hc-location">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-              Itacimirim, BA
-            </div>
-          </div>
-          <div class="house-card-body">
-            <h4>Bangalo tropical</h4>
-            <p>2 quartos &middot; 1 banheiro &middot; Jardim</p>
-          </div>
-        </div>
-        <div class="house-card hc-3">
-          <div class="house-card-img">
-            <div class="hci-placeholder hci-3">&#9968;</div>
-            <div class="hc-gradient"></div>
-            <div class="hc-location">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-              Gramado, RS
-            </div>
-          </div>
-          <div class="house-card-body">
-            <h4>Chalé na serra</h4>
-            <p>4 quartos &middot; 3 banheiros &middot; Lareira</p>
-          </div>
-        </div>
-        <div class="swap-arrow">
-          <svg viewBox="0 0 24 24"><path d="M7.5 21.5L3 17l4.5-4.5 1.06 1.06L5.62 16.5H17v1.5H5.62l2.94 2.94L7.5 21.5zM16.5 13l-1.06-1.06 2.94-2.94H7V7.5h11.38l-2.94-2.94L16.5 3.5 21 8l-4.5 5z"/></svg>
-        </div>
+    <div class="hero-arte" id="hero-arte" aria-label="Exemplo: troca entre uma casa em Itacimirim e uma casa na Praia do Rosa"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cab-linha">
+      <div><span class="eyebrow">A vitrine</span><h2>Casas com história, de norte a sul</h2><p class="lead" style="margin-top:10px">Cada casa tem a cara de quem mora nela. Você não fica num quarto padronizado: fica num lar.</p><span class="aviso-demo">● Anúncios de demonstração — as primeiras casas reais entram no lançamento</span></div>
+      <div class="trilho-ctrl"><button data-trilho="vitrine" data-dir="prev" aria-label="Anteriores">←</button><button data-trilho="vitrine" data-dir="next" aria-label="Próximas">→</button></div>
+    </div>
+    <div class="trilho" id="vitrine"></div>
+  </div>
+</section>
+
+<section class="bg-areia">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Como funciona</span><h2>Abrir sua casa ao Brasil é simples</h2></div>
+    <div class="passos">
+      <div class="passo surge"><div class="num">1</div><h3>Crie sua conta e anuncie sua casa</h3><p>O cadastro é gratuito. Conte quem você é, mostre sua casa e marque as datas em que ela fica livre. Perfil completo vale <b data-cfg="pontos.perfilCompleto|pts">500 pts</b>.</p></div>
+      <div class="passo surge"><div class="num">2</div><h3>Encontre a troca certa para você</h3><p>Troque diretamente com outro membro, nas mesmas datas ou em datas diferentes, ou use SwapPoints para ficar em qualquer casa, sem depender de reciprocidade.</p></div>
+      <div class="passo surge"><div class="num">3</div><h3>Viaje com tranquilidade</h3><p>Membros verificados, caução para proteger o anfitrião, apoio em caso de cancelamento e um time humano para resolver imprevistos.</p></div>
+    </div>
+    <p class="center" style="margin-top:28px"><a class="link" href="precos.html">O que está incluído na assinatura?</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duas">
+    <div>
+      <span class="eyebrow">Duas formas de trocar</span>
+      <h2>Troca direta ou com SwapPoints</h2>
+      <p class="lead" style="margin:16px 0 24px">Na troca recíproca, você fica na casa de alguém e essa pessoa fica na sua. Com SwapPoints, você recebe um membro, ganha pontos e usa esses pontos onde e quando quiser.</p>
+      <div role="tablist" class="abas" aria-label="Tipos de troca">
+        <button role="tab" id="t-rec" aria-controls="p-rec" aria-selected="true">Recíproca</button>
+        <button role="tab" id="t-pts" aria-controls="p-pts">SwapPoints</button>
       </div>
+      <div role="tabpanel" id="p-rec" aria-labelledby="t-rec">
+        <ul class="lista-check"><li>Mesmas datas: cada um fica na casa do outro ao mesmo tempo.</li><li>Datas diferentes: você recebe agora e viaja depois, para a mesma casa.</li><li>Nenhum ponto é usado — a não ser que vocês combinem compensar a diferença.</li></ul>
+      </div>
+      <div role="tabpanel" id="p-pts" aria-labelledby="t-pts" hidden>
+        <ul class="lista-check"><li>Cada casa tem um valor por noite em pontos, calculado pelas camas, localização e comodidades.</li><li>Você ganha pontos ao hospedar e ao completar seu perfil.</li><li>Pontos não são dinheiro: não se compram nem se sacam. Servem para viajar.</li></ul>
+      </div>
+      <p style="margin-top:22px"><a class="link" href="swappoints.html">Entenda os SwapPoints</a></p>
+    </div>
+    <div class="exemplo surge" aria-label="Exemplo de troca com pontos">
+      <div class="linha"><div class="av" style="background:#0F5C4F">M</div><div><b>Marina</b> recebe o Rafael por 4 noites na casa de Itacimirim</div><span class="pill-pts" id="ex1">+ 1.020 pts</span></div>
+      <div class="linha"><div class="av" style="background:#FF6A4D">R</div><div><b>Rafael</b> usa pontos que ganhou recebendo outros membros na Praia do Rosa</div><span class="pill-pts neg" id="ex2">− 1.020 pts</span></div>
+      <div class="linha"><div class="av" style="background:#3E5A73">M</div><div>Em julho, <b>Marina</b> usa os pontos para passar 4 noites no chalé de Gramado</div><span class="pill-pts neg" id="ex3">− 1.020 pts</span></div>
+      <p class="small">Valores ilustrativos, calculados com a fórmula oficial de pontos.</p>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="how" id="como">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Como funciona</div>
-      <h2 class="section-title fade-up">Tres passos. Zero complicacao.</h2>
-      <p class="section-subtitle fade-up d1">Trocar de casa e tao simples quanto reservar um hotel — so que voce nao paga nada pela hospedagem.</p>
+<section class="bg-noite">
+  <div class="wrap duas">
+    <div>
+      <span class="eyebrow" style="color:#FF8C73">SWAP Seleção</span>
+      <h2>Para casas excepcionais</h2>
+      <p class="lead" style="margin-top:16px">Uma comunidade de proprietários de casas de alto padrão, com garantias ampliadas, curadoria e atendimento dedicado. Entrada por convite ou candidatura.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn btn-coral" href="selecao.html">Conhecer a Seleção</a><a class="btn btn-claro" href="selecao.html#elegivel">Minha casa é elegível?</a></div>
     </div>
-    <div class="steps">
-      <div class="step fade-up d1">
-        <div class="step-num">1</div>
-        <h3>Cadastre sua casa</h3>
-        <p>Coloque fotos, descreva os comodos e diga quando ela esta disponivel. A gente verifica tudo antes de publicar.</p>
-      </div>
-      <div class="step fade-up d2">
-        <div class="step-num">2</div>
-        <h3>Encontre sua troca</h3>
-        <p>Busque por destino, datas e tipo de casa. Mande uma proposta de troca ou aceite uma que recebeu.</p>
-      </div>
-      <div class="step fade-up d3">
-        <div class="step-num">3</div>
-        <h3>Troque e aproveite</h3>
-        <p>Combinados os detalhes, e so ir. Seguro incluso, suporte 24h e avaliacao mutua depois da troca.</p>
-      </div>
+    <div class="grade grade-2" id="selecao-arte"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Para cada viagem</span><h2>Encontre o seu tipo de troca</h2><p class="lead" style="margin-top:10px">Casas que combinam com o que você precisa: da piscina para as crianças ao escritório para trabalhar de qualquer lugar.</p></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="bg-areia">
+  <div class="wrap duas">
+    <div class="grade grade-2">
+      <div class="caixa surge"><div data-ico="folha"></div><h3>Turismo que fica na cidade</h3><p>Quem troca de casa come na padaria do bairro, compra na feira e conhece o lugar como morador.</p></div>
+      <div class="caixa surge"><div data-ico="casa"></div><h3>Casas que já existem</h3><p>Usar casas que ficam vazias nas férias, em vez de construir mais hospedagem.</p></div>
+      <div class="caixa surge"><div data-ico="pessoas"></div><h3>Gente, não transação</h3><p>Ninguém paga ninguém. A troca é feita de confiança e hospitalidade.</p></div>
+      <div class="caixa surge"><div data-ico="moeda"></div><h3>Dinheiro para viver a viagem</h3><p>O que você deixaria no hotel vira passeio, restaurante ou a próxima viagem.</p></div>
+    </div>
+    <div>
+      <span class="eyebrow">Viaje melhor</span>
+      <h2>Uma forma mais humana de viajar</h2>
+      <p class="lead" style="margin:16px 0 24px">A troca de casas aproxima pessoas, distribui o turismo pelos bairros e aproveita imóveis que ficariam fechados.</p>
+      <a class="btn btn-linha" href="sobre.html#impacto">Nosso compromisso</a>
     </div>
   </div>
 </section>
 
-<!-- TRUST -->
-<section id="confianca">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Confianca e seguranca</div>
-      <h2 class="section-title fade-up">Sua casa em boas maos.</h2>
-      <p class="section-subtitle fade-up d1">Construimos a SWAP com seguranca como prioridade numero um. Cada detalhe foi pensado para que voce troque tranquilo.</p>
+<section>
+  <div class="wrap">
+    <div class="cab-linha"><div><span class="eyebrow">Dicas e inspiração</span><h2>Para aproveitar cada troca</h2></div><a class="link" href="dicas.html">Ver todas as dicas</a></div>
+    <div class="grade" id="dicas"></div>
+  </div>
+</section>
+
+<section class="bg-mata">
+  <div class="wrap duas">
+    <div>
+      <span class="eyebrow" style="color:#FFB4A3">Membros fundadores</span>
+      <h2>As primeiras <span data-cfg="vagasFundador|n">1.000</span> casas constroem a SWAP com a gente</h2>
+      <p class="lead" style="margin-top:16px">Ainda não temos avaliações para mostrar — estamos começando. Quem entra agora ajuda a formar a comunidade e recebe condições que não vão se repetir.</p>
     </div>
-    <div class="trust-grid">
-      <div class="trust-card fade-up d1">
-        <div class="trust-icon ti-teal">&#128274;</div>
-        <h3>Verificacao real</h3>
-        <p>Documento com foto, comprovante de residencia e selfie. Todo membro passa por verificacao antes de poder trocar.</p>
-      </div>
-      <div class="trust-card fade-up d2">
-        <div class="trust-icon ti-coral">&#128737;</div>
-        <h3>Seguro integrado</h3>
-        <p>Cobertura contra danos acidentais, roubo e imprevistos. Incluso em toda troca, sem custo extra.</p>
-      </div>
-      <div class="trust-card fade-up d3">
-        <div class="trust-icon ti-gold">&#11088;</div>
-        <h3>Avaliacoes mutuas</h3>
-        <p>Ambos os lados avaliam a experiencia. O historico de trocas constroi reputacao e gera confianca.</p>
-      </div>
-      <div class="trust-card fade-up d4">
-        <div class="trust-icon ti-dark">&#128222;</div>
-        <h3>Suporte humano 24h</h3>
-        <p>Time real disponivel por WhatsApp e chat. Se algo der errado, a gente resolve — sem bots, sem espera.</p>
-      </div>
+    <ul class="lista-check">
+      <li>Primeiro ano por <b data-cfg="precoFundador|brl">R$ 195</b> (em vez de <span data-cfg="precoAnual|brl">R$ 390</span>)</li>
+      <li>Selo de membro fundador no perfil, para sempre</li>
+      <li><b data-cfg="pontos.perfilCompleto|pts">500 pts</b> ao completar perfil e casa, mais <b data-cfg="pontos.assinatura|pts">400 pts</b> ao ativar a assinatura</li>
+      <li>Canal direto com os fundadores para decidir o que vem a seguir</li>
+      <li><a class="btn btn-coral" href="cadastro.html" style="margin-top:8px">Garantir minha vaga</a></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Destinos</span><h2>De Itacimirim a Gramado. E além.</h2><p class="lead">Começamos pelo Brasil. A expansão internacional vem em seguida.</p></div>
+    <div class="grade" id="destinos"></div>
+    <p class="center" style="margin-top:28px"><a class="btn btn-linha" href="destinos.html">Todos os destinos</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="banda-cta">
+      <div><h2>Sua próxima viagem começa abrindo a sua porta</h2><p>Cadastre-se grátis. Você só paga a assinatura quando confirmar a sua primeira troca.</p></div>
+      <div class="acoes"><a class="btn btn-coral btn-lg" href="cadastro.html">Cadastre-se grátis</a><a class="btn btn-claro btn-lg" href="como-funciona.html">Como funciona</a></div>
+      <img class="onda" src="brand/simbolo-negativo.svg" alt="">
     </div>
   </div>
 </section>
 
-<!-- POINTS SYSTEM -->
-<section class="points" id="pontos">
-  <div class="container">
-    <div class="points-layout">
-      <div>
-        <div class="section-label">Sistema de pontos</div>
-        <h2 class="section-title fade-up">Nao achou troca direta? Use pontos.</h2>
-        <p class="section-subtitle fade-up d1" style="margin-bottom:32px">As vezes voce quer ir pra um lugar, mas ninguem de la quer vir pra sua cidade. Com os SwapPoints, isso nao e problema.</p>
-        <p style="color:rgba(255,255,255,.5);font-size:15px;line-height:1.8" class="fade-up d2">Voce ganha pontos toda vez que hospeda alguem. Depois, usa esses pontos para ficar na casa de qualquer outro membro, em qualquer lugar. E como uma moeda interna que libera voce de depender de troca direta.</p>
-      </div>
-      <div class="points-visual fade-up d2">
-        <div class="point-flow">
-          <div class="pf-step">
-            <div class="pf-icon pf-icon-teal">&#127968;</div>
-            <div class="pf-text">
-              <h4>Hospede alguem</h4>
-              <p>Receba um viajante na sua casa</p>
-            </div>
-          </div>
-          <div class="pf-arrow">&darr;</div>
-          <div class="pf-step">
-            <div class="pf-icon pf-icon-gold">&#11088;</div>
-            <div class="pf-text">
-              <h4>Ganhe SwapPoints</h4>
-              <p>Pontos por cada noite hospedada</p>
-            </div>
-          </div>
-          <div class="pf-arrow">&darr;</div>
-          <div class="pf-step">
-            <div class="pf-icon pf-icon-coral">&#9992;</div>
-            <div class="pf-text">
-              <h4>Fique em qualquer casa</h4>
-              <p>Use seus pontos onde quiser</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- APP MOCKUP -->
-<section class="app-section" id="app">
-  <div class="container">
-    <div class="app-layout">
-      <div>
-        <div class="section-label">O aplicativo</div>
-        <h2 class="section-title fade-up">Tudo na palma da mao.</h2>
-        <p class="section-subtitle fade-up d1" style="margin-bottom:32px">Busque casas, envie propostas, combine detalhes e gerencie suas trocas — tudo pelo app. Disponivel em breve para iOS e Android.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap" class="fade-up d2">
-          <a href="#waitlist" class="btn btn-primary">Avisar no lancamento</a>
-        </div>
-      </div>
-      <div class="app-phones fade-up d2">
-        <!-- Phone 1: Browse -->
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="phone-notch"></div>
-            <div class="ps-header">
-              <h5>Explorar</h5>
-              <div class="ps-avatar"></div>
-            </div>
-            <div class="ps-search">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="#9CA3AF"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-              Para onde voce quer ir?
-            </div>
-            <div class="ps-tabs">
-              <div class="ps-tab active">Troca direta</div>
-              <div class="ps-tab">Com pontos</div>
-            </div>
-            <div class="ps-card">
-              <div class="ps-card-img">
-                <div class="ps-card-img-bg ps-img-1" style="display:flex;align-items:center;justify-content:center;font-size:28px">&#127965;</div>
-                <div class="ps-card-badge">Praia do Rosa, SC</div>
-                <div class="ps-card-pts">120 pts/noite</div>
-              </div>
-              <div class="ps-card-body">
-                <h6>Casa com vista pro mar</h6>
-                <div class="ps-loc">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#9CA3AF"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-                  3 quartos &middot; 6 pessoas
-                </div>
-                <div class="ps-row">
-                  <div class="ps-feat">Piscina &middot; WiFi &middot; Churrasqueira</div>
-                  <div class="ps-rating">&#9733; 4.9</div>
-                </div>
-              </div>
-            </div>
-            <div class="ps-card">
-              <div class="ps-card-img">
-                <div class="ps-card-img-bg ps-img-2" style="display:flex;align-items:center;justify-content:center;font-size:28px">&#127958;</div>
-                <div class="ps-card-badge">Trancoso, BA</div>
-                <div class="ps-card-pts">150 pts/noite</div>
-              </div>
-              <div class="ps-card-body">
-                <h6>Villa no Quadrado</h6>
-                <div class="ps-loc">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#9CA3AF"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-                  4 quartos &middot; 8 pessoas
-                </div>
-                <div class="ps-row">
-                  <div class="ps-feat">Jardim &middot; WiFi &middot; Praia</div>
-                  <div class="ps-rating">&#9733; 5.0</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Phone 2: Profile -->
-        <div class="phone phone-2">
-          <div class="phone-screen">
-            <div class="phone-notch"></div>
-            <div class="ps-header">
-              <h5>Meu perfil</h5>
-              <div style="font-size:16px">&#9881;</div>
-            </div>
-            <div class="ps2-profile">
-              <div class="ps2-avatar">M</div>
-              <div class="ps2-name">Marco</div>
-              <div class="ps2-loc">Salvador, BA</div>
-              <div class="ps2-verified">&#10003; Verificado</div>
-            </div>
-            <div class="ps2-stats">
-              <div class="ps2-stat"><strong>240</strong><span>SwapPoints</span></div>
-              <div class="ps2-stat"><strong>3</strong><span>Trocas</span></div>
-              <div class="ps2-stat"><strong>5.0</strong><span>Avaliacao</span></div>
-            </div>
-            <div style="padding:0 16px 8px"><div style="font-size:13px;font-weight:700;color:#1F2937">Minha casa</div></div>
-            <div class="ps2-home">
-              <div class="ps2-home-img">
-                <div class="ps2-home-img-bg" style="width:100%;height:100%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:28px">&#127958;</div>
-              </div>
-              <div class="ps2-home-body">
-                <h6>Casa em Itacimirim</h6>
-                <p>3 quartos &middot; Condominio &middot; Piscina</p>
-              </div>
-            </div>
-            <div class="ps2-btn">Propor troca</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DESTINATIONS -->
-<section id="destinos">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Destinos</div>
-      <h2 class="section-title fade-up">De Itacimirim a Gramado. E alem.</h2>
-      <p class="section-subtitle fade-up d1">Comecamos com os melhores destinos de ferias do Brasil. Em breve, o mundo inteiro.</p>
-    </div>
-    <div class="dest-grid">
-      <div class="dest-card fade-up d1">
-        <div class="dest-bg dest-ph dest-ph-1">&#127965;</div>
-        <div class="dest-overlay">
-          <h3>Praia do Rosa</h3>
-          <p>Santa Catarina</p>
-          <div class="dest-count">&#127968; Em breve</div>
-        </div>
-      </div>
-      <div class="dest-card fade-up d2">
-        <div class="dest-bg dest-ph dest-ph-2">&#127958;</div>
-        <div class="dest-overlay">
-          <h3>Trancoso</h3>
-          <p>Bahia</p>
-          <div class="dest-count">&#127968; Em breve</div>
-        </div>
-      </div>
-      <div class="dest-card fade-up d3">
-        <div class="dest-bg dest-ph dest-ph-3">&#9968;</div>
-        <div class="dest-overlay">
-          <h3>Gramado</h3>
-          <p>Rio Grande do Sul</p>
-          <div class="dest-count">&#127968; Em breve</div>
-        </div>
-      </div>
-      <div class="dest-card fade-up d4">
-        <div class="dest-bg dest-ph dest-ph-4">&#127754;</div>
-        <div class="dest-overlay">
-          <h3>Florianopolis</h3>
-          <p>Santa Catarina</p>
-          <div class="dest-count">&#127968; Em breve</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GO TO MARKET -->
-<section class="go-to-market" id="estrategia">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Estrategia de lancamento</div>
-      <h2 class="section-title fade-up">Do zero ao mercado em 90 dias.</h2>
-      <p class="section-subtitle fade-up d1">Um plano agressivo em tres fases para colocar a SWAP no mapa.</p>
-    </div>
-    <div class="gtm-grid">
-      <div class="gtm-card fade-up d1">
-        <div class="gtm-phase gtm-phase-1">Fase 1 &middot; Semanas 1-4</div>
-        <h3>Construir e validar</h3>
-        <p>Lancar a landing page, coletar cadastros de interesse e validar a demanda real.</p>
-        <ul class="gtm-list">
-          <li>Landing page no ar com waitlist</li>
-          <li>Instagram e TikTok: conteudo sobre troca de casas</li>
-          <li>Canal no YouTube: "Troquei minha casa por 7 dias"</li>
-          <li>Parcerias com influenciadores de viagem</li>
-          <li>Meta: 500 cadastros de interesse</li>
-        </ul>
-      </div>
-      <div class="gtm-card fade-up d2">
-        <div class="gtm-phase gtm-phase-2">Fase 2 &middot; Semanas 5-8</div>
-        <h3>Beta fechado</h3>
-        <p>Lancar o app para os primeiros 100 membros e facilitar as primeiras trocas reais.</p>
-        <ul class="gtm-list">
-          <li>App funcional (MVP) com cadastro e match</li>
-          <li>Curadoria manual das primeiras casas</li>
-          <li>10 primeiras trocas reais documentadas</li>
-          <li>Depoimentos em video para redes sociais</li>
-          <li>Ajuste do produto com feedback real</li>
-        </ul>
-      </div>
-      <div class="gtm-card fade-up d3">
-        <div class="gtm-phase gtm-phase-3">Fase 3 &middot; Semanas 9-12</div>
-        <h3>Lancamento publico</h3>
-        <p>Abrir para todos com marketing agressivo e buzz nas redes.</p>
-        <ul class="gtm-list">
-          <li>App nas lojas (iOS + Android)</li>
-          <li>Campanha de lancamento no Instagram/TikTok</li>
-          <li>PR: materia em portais de viagem e tech</li>
-          <li>Programa de indicacao (convide e ganhe pontos)</li>
-          <li>Meta: 1.000 casas cadastradas</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section" id="waitlist">
-  <div class="container">
-    <h2 class="section-title fade-up">Entre na lista de espera.</h2>
-    <p class="fade-up d1">Seja um dos primeiros a trocar de casa com a SWAP. Acesso antecipado + 100 SwapPoints de boas-vindas.</p>
-    <form class="waitlist-form fade-up d2" onsubmit="handleSubmit(event)">
-      <input type="email" placeholder="Seu melhor e-mail" required id="email-input">
-      <button type="submit" class="btn btn-coral">Quero entrar</button>
-    </form>
-    <p class="cta-note fade-up d3">Sem spam. Voce sera notificado quando lancarmos.</p>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span class="logo">SWAP</span>
-        <p>Troque sua casa. Descubra o mundo. Uma nova forma de viajar, sem pagar hospedagem.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Produto</h4>
-        <a href="#como">Como funciona</a>
-        <a href="#pontos">SwapPoints</a>
-        <a href="#destinos">Destinos</a>
-        <a href="#app">Aplicativo</a>
-      </div>
-      <div class="footer-col">
-        <h4>Empresa</h4>
-        <a href="#">Sobre nos</a>
-        <a href="#">Blog</a>
-        <a href="#">Carreiras</a>
-        <a href="#">Imprensa</a>
-      </div>
-      <div class="footer-col">
-        <h4>Suporte</h4>
-        <a href="#">Central de ajuda</a>
-        <a href="#">Contato</a>
-        <a href="#">Termos de uso</a>
-        <a href="#">Privacidade</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 SWAP. Todos os direitos reservados.</span>
-      <div class="footer-social">
-        <a href="#" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-        </a>
-        <a href="#" aria-label="TikTok">
-          <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-        </a>
-        <a href="#" aria-label="YouTube">
-          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</footer>
-
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
 <script>
-// Nav scroll effect
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 50);
-});
+(function () {
+  const S = SWAP, $ = (s) => document.querySelector(s);
+  $('#destinos-sug').innerHTML = [...new Set(S.casas.map((h) => h.cidade))].map((c) => `<option value="${c}">`).join('');
+  $('#busca-hero').addEventListener('submit', (e) => { e.preventDefault(); S.irParaBusca(new FormData(e.target).get('q')); });
 
-// Fade-up on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
-}, { threshold: 0.15 });
-document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  const a = S.casa('itacimirim'), b = S.casa('praia-do-rosa');
+  $('#hero-arte').innerHTML = `<div class="card-casa c1">${S.card(a).replace(/^<a[^>]*>|<\/a>$/g, '')}</div>` +
+    `<div class="card-casa c2">${S.card(b).replace(/^<a[^>]*>|<\/a>$/g, '')}</div>` +
+    `<div class="hero-troca"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>` +
+    `<div class="selo"><b>✓</b>Troca recíproca · 7 noites · R$ 0 de hospedagem</div>`;
+  $('#hero-arte').querySelectorAll('[data-fav]').forEach((x) => x.remove());
 
-// Waitlist form
-function handleSubmit(e) {
-  e.preventDefault();
-  const input = document.getElementById('email-input');
-  const email = input.value;
-  if (email) {
-    input.value = '';
-    input.placeholder = 'Cadastrado com sucesso!';
-    input.style.borderColor = 'rgba(255,255,255,.6)';
-    setTimeout(() => {
-      input.placeholder = 'Seu melhor e-mail';
-      input.style.borderColor = '';
-    }, 3000);
-  }
-}
+  $('#vitrine').innerHTML = S.casas.map((h) => S.card(h)).join('');
 
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-});
+  const n = 4, g = S.casa('gramado');
+  $('#ex1').textContent = '+ ' + S.pts(a.pts * n); $('#ex2').textContent = '− ' + S.pts(a.pts * n); $('#ex3').textContent = '− ' + S.pts(g.pts * n);
+  document.querySelectorAll('[data-ico]').forEach((el) => (el.outerHTML = S.icone(el.dataset.ico)));
+
+  $('#selecao-arte').innerHTML = ['buzios', 'ilhabela'].map((id) => { const h = S.casa(id); return `<div class="card-casa"><div class="arte">${S.cena(h.cena, h.v + 1)}<div class="tags"><span class="tag tag-coral">Seleção</span></div></div><div class="corpo"><div class="local">${h.cidade}, ${h.uf}</div><h3>${h.titulo}</h3></div></div>`; }).join('');
+
+  const cats = [['piscina', 'Casas com piscina', 'Sol, água e a criançada feliz.', 'praia', 0], ['pe_na_areia', 'Pé na areia', 'Acordar com o barulho do mar.', 'praia', 2],
+    ['pet', 'Aceitam pets', 'Seu cachorro também merece férias.', 'campo', 1], ['criancas', 'Boas para crianças', 'Espaço, segurança e quintal.', 'campo', 3],
+    ['jardim', 'Com área externa', 'Jardim, varanda ou quintal para a rede.', 'chapada', 0], ['home_office', 'Para trabalhar remoto', 'Mesa boa e internet que aguenta reunião.', 'cidade', 2]];
+  $('#cats').innerHTML = cats.map(([k, t, d, c, v]) => `<a class="cat surge" href="buscar.html" data-cat="${k}"><div class="arte">${S.cena(c, v)}</div><div><h3>${t}</h3><p>${d}</p></div></a>`).join('');
+  $('#cats').addEventListener('click', (e) => { const c = e.target.closest('[data-cat]'); if (c) S.store.set('filtro', c.dataset.cat); });
+
+  const dicas = [['primeira-troca', 'Primeiros passos', 'Como fechar sua primeira troca em 7 dias', 'praia', 1], ['anuncio', 'Anfitrião', 'Fotos e descrição que fazem sua casa ser escolhida', 'historica', 3], ['receber', 'Anfitrião', 'O checklist para deixar a casa pronta', 'campo', 2], ['seguranca', 'Segurança', 'Como reconhecer e evitar golpes', 'cidade', 3]];
+  $('#dicas').innerHTML = dicas.map(([id, cat, t, c, v]) => `<a class="card-casa" href="dicas.html#${id}"><div class="arte">${S.cena(c, v)}<div class="tags"><span class="tag">${cat}</span></div></div><div class="corpo"><h3>${t}</h3><div class="meta">Leitura de 4 minutos</div></div></a>`).join('');
+
+  const dest = [['Bahia', 'nordeste', 'praia', 0], ['Santa Catarina', 'sul', 'praia', 1], ['Serra Gaúcha', 'sul', 'serra', 3], ['Rio de Janeiro', 'sudeste', 'historica', 1], ['Ceará e RN', 'nordeste', 'praia', 2], ['São Paulo', 'sudeste', 'cidade', 1], ['Minas Gerais', 'sudeste', 'historica', 4], ['Cerrado', 'centro-oeste', 'campo', 1]];
+  $('#destinos').innerHTML = dest.map(([t, r, c, v]) => `<a class="card-casa" href="destinos.html#${r}"><div class="arte">${S.cena(c, v)}</div><div class="corpo"><h3>${t}</h3><div class="meta">Ver casas</div></div></a>`).join('');
+})();
 </script>
 </body>
 </html>

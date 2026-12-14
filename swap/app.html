@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicativo SWAP · Sua próxima troca no bolso</title>
+<meta name="claude:search" content="Página do aplicativo SWAP de troca de casas, com telas ilustrativas em celulares: descobrir casas, buscar com filtros e mapa, conversar com outros membros e gerenciar trocas e calendário. Lançamento previsto para iOS e Android.">
+<meta name="description" content="Descubra casas, converse com outros membros e gerencie suas trocas pelo celular.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<header data-swap-header></header>
+<main>
+<section class="cab-pagina">
+  <div class="wrap">
+    <div class="migalha"><a href="index.html">Início</a> / Aplicativo</div>
+    <h1>Sua próxima troca no bolso</h1>
+    <p class="lead">O aplicativo SWAP chega para iOS e Android no lançamento. Até lá, o site funciona inteiro no navegador do celular.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><span class="btn btn-linha" aria-disabled="true">App Store · em breve</span><span class="btn btn-linha" aria-disabled="true">Google Play · em breve</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center" style="margin-bottom:40px"><div role="tablist" class="abas" aria-label="Recursos do aplicativo">
+      <button role="tab" id="ta1" aria-controls="pa1" aria-selected="true">Descobrir</button><button role="tab" id="ta2" aria-controls="pa2">Buscar</button><button role="tab" id="ta3" aria-controls="pa3">Conversar</button><button role="tab" id="ta4" aria-controls="pa4">Gerenciar</button>
+    </div></div>
+    <div role="tabpanel" id="pa1" aria-labelledby="ta1"><div class="duas"><div><h2>Descubra casas que combinam com você</h2><p class="lead" style="margin:14px 0 18px">Sugestões a partir dos seus destinos favoritos, das datas abertas da sua casa e do perfil da sua família.</p><ul class="lista-check"><li>Listas por tema: pé na areia, serra com lareira, aceita pet</li><li>Favoritos sincronizados com o site</li><li>Alertas quando surgir casa nova no seu destino</li></ul></div><div class="fones" data-fone="descobrir"></div></div></div>
+    <div role="tabpanel" id="pa2" aria-labelledby="ta2" hidden><div class="duas"><div><h2>Busque por destino, datas e tipo de troca</h2><p class="lead" style="margin:14px 0 18px">Filtre por recíproca ou SwapPoints, número de pessoas, comodidades e casas que aceitam pets.</p><ul class="lista-check"><li>Mapa com as casas da região</li><li>Datas flexíveis: “qualquer semana de março”</li><li>Valor em SwapPoints por noite em cada anúncio</li></ul></div><div class="fones" data-fone="buscar"></div></div></div>
+    <div role="tabpanel" id="pa3" aria-labelledby="ta3" hidden><div class="duas"><div><h2>Converse antes de combinar</h2><p class="lead" style="margin:14px 0 18px">Tire dúvidas, conheça a outra família e envie o pedido de troca sem sair da conversa.</p><ul class="lista-check"><li>Mensagens registradas e protegidas</li><li>Contatos pessoais liberados só após a confirmação</li><li>Respostas rápidas para as perguntas mais comuns</li></ul></div><div class="fones" data-fone="conversar"></div></div></div>
+    <div role="tabpanel" id="pa4" aria-labelledby="ta4" hidden><div class="duas"><div><h2>Gerencie casa, calendário e trocas</h2><p class="lead" style="margin:14px 0 18px">Aceite pedidos, abra datas e acompanhe cada etapa da troca, da confirmação à avaliação.</p><ul class="lista-check"><li>Calendário com datas abertas e bloqueadas</li><li>Guia da casa digital para quem chega</li><li>Extrato de SwapPoints sempre à mão</li></ul></div><div class="fones" data-fone="gerenciar"></div></div></div>
+  </div>
+</section>
+<section class="bg-areia">
+  <div class="wrap center">
+    <h2>Quer saber quando o app chegar?</h2>
+    <p class="lead" style="margin:14px auto 24px">Membros fundadores recebem o convite para a versão de testes antes de todo mundo.</p>
+    <a class="btn btn-coral btn-lg" href="cadastro.html">Quero ser membro fundador</a>
+  </div>
+</section>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+document.querySelectorAll('[data-ico]').forEach((el) => (el.outerHTML = SWAP.icone(el.dataset.ico, el.dataset.cor)));
+(function () {
+  const S = SWAP, h = S.casa('praia-do-rosa'), j = S.casa('itacimirim');
+  const barra = (on) => `<div class="tab-bar">${['Descobrir', 'Buscar', 'Trocas', 'Mensagens', 'Perfil'].map((t) => `<span class="${t === on ? 'on' : ''}"><i></i>${t}</span>`).join('')}</div>`;
+  const tela = (corpo, on) => `<div class="fone" aria-hidden="true"><div class="tela"><div class="ilha"></div><div style="height:44px"></div><div style="padding:0 16px">${corpo}</div>${barra(on)}</div></div>`;
+  const mini = (c) => `<div style="border-radius:14px;overflow:hidden;border:1px solid var(--linha);margin-bottom:10px"><div class="mini-arte" style="height:96px;overflow:hidden">${S.cena(c.cena, c.v)}</div><div style="padding:8px 10px"><b style="color:var(--noite)">${c.cidade}, ${c.uf}</b><div style="color:var(--mata);font-weight:800">${S.pts(c.pts)} / noite</div></div></div>`;
+  const T = {
+    descobrir: tela(`<p style="font-weight:800;font-size:16px;color:var(--noite);margin-bottom:10px">Para você, Marina</p>${mini(h)}${mini(S.casa('gramado'))}`, 'Descobrir'),
+    buscar: tela(`<div style="border:1.5px solid var(--linha);border-radius:999px;padding:9px 14px;margin-bottom:10px">Praia do Rosa · jan · 4 pessoas</div><div style="display:flex;gap:6px;margin-bottom:10px"><span class="tag tag-mata">Recíproca</span><span class="tag tag-areia">Aceita pet</span></div>${mini(h)}${mini(S.casa('floripa'))}`, 'Buscar'),
+    conversar: tela(`<p style="font-weight:800;font-size:15px;color:var(--noite);margin-bottom:12px">Rafael · Praia do Rosa</p><div class="msg msg-info" style="margin:0 0 8px">Oi, Marina! Topa trocar em janeiro?</div><div class="msg msg-ok" style="margin:0 0 8px 30px">Topo! Te mando o pedido agora.</div><div class="msg msg-info" style="margin:0 0 8px">Combinado 🙌</div><div style="border:1.5px solid var(--mata);border-radius:14px;padding:10px;margin-top:10px"><b style="color:var(--noite)">Pedido de troca</b><br>12 a 19/01 · recíproca<br><span class="tag tag-mata" style="margin-top:6px">Aguardando</span></div>`, 'Mensagens'),
+    gerenciar: tela(`<p style="font-weight:800;font-size:16px;color:var(--noite);margin-bottom:10px">Minha casa</p>${mini(j)}<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:10px">${Array.from({ length: 28 }, (_, i) => `<span style="padding:5px 0;border-radius:6px;background:${i > 10 && i < 18 ? 'var(--coral)' : i > 20 ? 'var(--mata-soft)' : 'var(--areia)'};color:${i > 10 && i < 18 ? '#fff' : 'var(--noite)'}">${i + 1}</span>`).join('')}</div>`, 'Trocas'),
+  };
+  document.querySelectorAll('[data-fone]').forEach((el) => (el.innerHTML = T[el.dataset.fone]));
+})();
+</script>
+</body>
+</html>

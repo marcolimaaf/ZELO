@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwapPoints · Como funcionam os pontos da SWAP</title>
+<meta name="claude:search" content="Página que explica os SwapPoints, a moeda interna de pontos da plataforma de troca de casas SWAP. Mostra como ganhar e usar pontos, um simulador do valor por noite de uma casa, regras de reserva e cancelamento e mitos comuns.">
+<meta name="description" content="Receba membros, ganhe SwapPoints e use para ficar em qualquer casa, sem depender de troca direta. Simule quanto vale sua casa.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<header data-swap-header></header>
+<main>
+<section class="cab-pagina">
+  <div class="wrap">
+    <div class="migalha"><a href="index.html">Início</a> / SwapPoints</div>
+    <h1>SwapPoints</h1>
+    <p class="lead">Com os pontos, a troca deixa de depender de reciprocidade. Você recebe quem quer conhecer a sua cidade e viaja para onde quiser, quando quiser.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duas">
+    <div>
+      <span class="eyebrow">O que são</span>
+      <h2>Um agradecimento pela hospitalidade</h2>
+      <p class="lead" style="margin-top:16px">SwapPoints são pontos que um membro dá ao anfitrião quando fica na casa dele sem oferecer a própria casa em troca. O anfitrião guarda esses pontos e usa depois, na casa de quem ele quiser.</p>
+      <p style="margin-top:16px">Exemplo: o Pedro, de Curitiba, quer passar o Réveillon na sua casa em Salvador. Você já conhece Curitiba, mas vai estar com a família no interior. Você recebe o Pedro, ganha pontos, e em julho usa esses pontos num chalé em Gramado.</p>
+      <a class="btn btn-mata" href="cadastro.html" style="margin-top:24px">Abrir meu calendário</a>
+    </div>
+    <div class="exemplo">
+      <div class="linha"><div class="av" style="background:#3E5A73">P</div><div><b>Pedro</b> fica 5 noites na sua casa em Salvador</div><span class="pill-pts" id="e1"></span></div>
+      <div class="linha"><div class="av" style="background:#0F5C4F">V</div><div><b>Você</b> passa 4 noites no chalé em Gramado</div><span class="pill-pts neg" id="e2"></span></div>
+      <div class="linha"><div class="av" style="background:#FF6A4D">+</div><div>Ainda sobram pontos para a próxima viagem</div><span class="pill-pts" id="e3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-areia" id="ganhar">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Como ganhar</span><h2>Quatro formas de juntar pontos</h2></div>
+    <div class="grade">
+      <div class="caixa surge"><div data-ico="casa"></div><h3>Recebendo membros</h3><p>A principal forma. Cada noite de hospedagem rende o valor da sua casa em pontos. Quanto mais você recebe, mais você viaja.</p></div>
+      <div class="caixa surge"><div data-ico="presente"></div><h3>Boas-vindas</h3><p><b data-cfg="pontos.cadastro|pts">100 pts</b> no cadastro e <b data-cfg="pontos.perfilCompleto|pts">500 pts</b> quando seu perfil e o anúncio da casa chegam a 100%.</p></div>
+      <div class="caixa surge"><div data-ico="estrela"></div><h3>Ativando a assinatura</h3><p>Bônus de <b data-cfg="pontos.assinatura|pts">400 pts</b> no primeiro pagamento. Somando tudo, dá para uma semana de viagem.</p></div>
+      <div class="caixa surge"><div data-ico="pessoas"></div><h3>Indicando amigos</h3><p><b data-cfg="pontos.indicacao|pts">200 pts</b> por amigo que completar perfil e casa, até <span data-cfg="pontos.indicacaoMax">10</span> amigos. <a class="link" href="indique.html">Indicar</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="valor">
+  <div class="wrap duas">
+    <div>
+      <span class="eyebrow">Quanto vale sua casa</span>
+      <h2>Como calculamos o valor por noite</h2>
+      <p class="lead" style="margin:16px 0 20px">Usamos três critérios iguais para todo mundo — por isso, descreva sua casa com honestidade:</p>
+      <ul class="lista-check">
+        <li><b>Camas e banheiros:</b> quantas pessoas a casa acomoda com conforto.</li>
+        <li><b>Localização:</b> proximidade de praia, centro histórico, serra ou atrações.</li>
+        <li><b>Comodidades:</b> piscina, vista, ar-condicionado, lareira, espaço de trabalho e outras.</li>
+      </ul>
+      <p class="small" style="margin-top:16px">O valor fica entre <span data-cfg="pontos.noiteMin">60</span> e <span data-cfg="pontos.noiteMax">400</span> pontos por noite. Nosso time revisa a localização de cada casa na verificação.</p>
+    </div>
+    <form class="calc" id="sim" onsubmit="return false">
+      <h3 style="margin-bottom:16px">Simule o valor da sua casa</h3>
+      <div class="linha-campos">
+        <div class="campo"><label for="s-c">Camas</label><input id="s-c" type="number" min="1" max="20" value="4"></div>
+        <div class="campo"><label for="s-b">Banheiros</label><input id="s-b" type="number" min="1" max="10" value="2"></div>
+      </div>
+      <div class="campo"><label for="s-z">Localização</label><select id="s-z"><option value="0">Bairro residencial</option><option value="1" selected>Perto de atrações</option><option value="2">Destino turístico disputado</option></select></div>
+      <div class="campo"><span class="rot">Comodidades</span><div class="chips" id="s-am"></div></div>
+      <p class="small">Valor estimado por noite</p>
+      <output id="s-out">0 pts</output>
+    </form>
+  </div>
+</section>
+
+<section class="bg-noite">
+  <div class="wrap duas">
+    <div>
+      <span class="eyebrow" style="color:#FF8C73">Não é dinheiro</span>
+      <h2>Pontos servem para viajar. E só.</h2>
+      <p class="lead" style="margin-top:16px">SwapPoints não representam o valor de mercado da sua casa nem o preço de uma diária. Eles existem para equilibrar a hospitalidade entre os membros.</p>
+    </div>
+    <ul class="lista-check">
+      <li>Não podem ser comprados, vendidos ou trocados por dinheiro.</li>
+      <li>Não podem ser transferidos para outra pessoa.</li>
+      <li>Não expiram enquanto sua conta estiver ativa.</li>
+      <li>Ficam reservados quando a troca é confirmada e vão para o anfitrião 48 horas após a saída.</li>
+      <li>Se o anfitrião cancelar, voltam integralmente para você.</li>
+      <li>Se você cancelar a menos de <span data-cfg="cancelamento.antecedenciaDias">14</span> dias da chegada, o anfitrião pode ficar com eles.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bg-areia">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Mitos</span><h2>O que não é verdade sobre os pontos</h2></div>
+    <div class="faq center">
+      <details><summary>“É minha casa principal, então só posso fazer trocas recíprocas.”</summary><div><p>Não. Você pode receber membros quando for viajar por conta própria ou visitar a família, e guardar os pontos. Também pode anunciar um quarto privado e receber enquanto está em casa.</p></div></details>
+      <details><summary>“Trocas recíprocas são mais seguras do que trocas com pontos.”</summary><div><p>Todo membro é anfitrião e hóspede em algum momento, e as mesmas garantias valem para os dois tipos de troca. O cuidado com a casa não depende de ele estar na sua ou você na dele.</p></div></details>
+      <details><summary>“Só posso trocar com casas do mesmo valor.”</summary><div><p>Não existe essa regra. Localização, datas, estilo da casa e a conversa entre os membros pesam tanto quanto os pontos. Numa recíproca, vocês podem até combinar zero pontos.</p></div></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+(function () {
+  const S = SWAP, $ = (id) => document.getElementById(id);
+  const salvador = 220, gramado = S.casa('gramado').pts;
+  $('e1').textContent = '+ ' + S.pts(salvador * 5); $('e2').textContent = '− ' + S.pts(gramado * 4); $('e3').textContent = S.pts(salvador * 5 - gramado * 4);
+  document.querySelectorAll('[data-ico]').forEach((el) => (el.outerHTML = S.icone(el.dataset.ico)));
+  const am = Object.entries(S.comodidades).filter(([, v]) => v[1] > 0);
+  $('s-am').innerHTML = am.map(([k, [t]]) => `<label class="chip"><input type="checkbox" value="${k}"${['wifi', 'churrasqueira'].includes(k) ? ' checked' : ''}>${t}</label>`).join('');
+  function sim() {
+    const h = { camas: Math.max(1, +$('s-c').value || 1), banheiros: Math.max(1, +$('s-b').value || 1), zona: +$('s-z').value, comod: [...$('s-am').querySelectorAll('input:checked')].map((i) => i.value) };
+    $('s-out').textContent = S.pts(S.valorNoite(h));
+  }
+  $('sim').addEventListener('input', sim); $('sim').addEventListener('change', sim); sim();
+})();
+</script>
+</body>
+</html>

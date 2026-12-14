@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastre-se grátis · SWAP</title>
+<meta name="claude:search" content="Fluxo de cadastro em etapas da SWAP, plataforma de troca de casas: conta, perfil, casa, fotos e disponibilidade, com barra de progresso, pontos ganhos por etapa e cálculo ao vivo do valor da casa em pontos. Ao final, entra na lista de membros fundadores com link de indicação.">
+<meta name="description" content="Crie sua conta, anuncie sua casa e garanta as condições de membro fundador da SWAP.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<header data-swap-header></header>
+<main class="wrap">
+<form class="onb" id="onb" novalidate>
+  <span class="eyebrow">Pré-cadastro · membro fundador</span>
+  <h1 style="font-size:clamp(28px,4vw,40px)" id="onb-t">Vamos começar</h1>
+  <div class="progresso" aria-hidden="true"><i id="barra" style="width:0"></i></div>
+  <div class="etapas" id="etapas"><span>Conta</span><span>Perfil</span><span>Casa</span><span>Fotos</span><span>Datas</span></div>
+  <div class="ganho" id="ganho" hidden></div>
+
+  <fieldset class="etapa on" data-t="Vamos começar">
+    <legend class="sr">Conta</legend>
+    <p style="margin:18px 0">Cadastro gratuito. Você só paga a assinatura quando confirmar sua primeira troca.</p>
+    <div class="linha-campos">
+      <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" required autocomplete="given-name"></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+    </div>
+    <div class="linha-campos">
+      <div class="campo"><label for="cidade">Cidade onde você mora</label><input id="cidade" name="cidade" required autocomplete="address-level2" placeholder="Salvador, BA"></div>
+      <div class="campo"><label for="tel">WhatsApp (opcional)</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="(71) 9…"></div>
+    </div>
+    <input class="honeypot" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input type="checkbox" id="lgpd" required>Li e aceito os <a class="link" href="termos.html">termos de uso</a> e a <a class="link" href="privacidade.html">política de privacidade</a>.</label>
+    <label class="check"><input type="checkbox" id="news" name="news">Quero receber novidades do lançamento por e-mail (opcional).</label>
+  </fieldset>
+
+  <fieldset class="etapa" data-t="Conte quem você é">
+    <legend class="sr">Perfil</legend>
+    <p style="margin:18px 0">Membros escolhem com quem trocar pelas pessoas, não só pelas casas.</p>
+    <div class="campo"><label for="bio">Sobre você</label><textarea id="bio" name="bio" rows="4" placeholder="O que você faz, como gosta de viajar, o que ama na sua cidade."></textarea><span class="ajuda">Pelo menos 80 caracteres para contar como perfil completo.</span></div>
+    <div class="campo"><span class="rot">Quem costuma viajar com você</span><div class="chips" data-grupo="viaja"></div></div>
+    <div class="campo"><span class="rot">Idiomas</span><div class="chips" data-grupo="idiomas"></div></div>
+  </fieldset>
+
+  <fieldset class="etapa" data-t="Sua casa">
+    <legend class="sr">Casa</legend>
+    <div class="campo" style="margin-top:18px"><span class="rot">Você tem uma casa para trocar?</span><div class="chips"><label class="chip"><input type="radio" name="temcasa" value="sim" checked>Sim</label><label class="chip"><input type="radio" name="temcasa" value="nao">Ainda não</label></div></div>
+    <div id="casa-campos">
+      <div class="linha-campos">
+        <div class="campo"><label for="c-tipo">Tipo</label><select id="c-tipo" name="c_tipo"><option>Casa</option><option>Apartamento</option><option>Casa em condomínio</option><option>Chalé</option><option>Chácara ou sítio</option><option>Quarto privado</option></select></div>
+        <div class="campo"><label for="c-res">É sua residência</label><select id="c-res" name="c_res"><option value="principal">Principal</option><option value="secundaria">De veraneio / secundária</option></select></div>
+      </div>
+      <div class="linha-campos">
+        <div class="campo"><label for="c-cid">Cidade da casa</label><input id="c-cid" name="c_cidade" placeholder="Itacimirim, BA"></div>
+        <div class="campo"><label for="c-z">Localização</label><select id="c-z" name="c_zona"><option value="0">Bairro residencial</option><option value="1">Perto de atrações</option><option value="2">Destino turístico disputado</option></select></div>
+      </div>
+      <div class="linha-campos">
+        <div class="campo"><label for="c-q">Quartos</label><input id="c-q" name="c_quartos" type="number" min="1" max="20" value="2"></div>
+        <div class="campo"><label for="c-c">Camas</label><input id="c-c" name="c_camas" type="number" min="1" max="30" value="3"></div>
+      </div>
+      <div class="linha-campos">
+        <div class="campo"><label for="c-b">Banheiros</label><input id="c-b" name="c_banheiros" type="number" min="1" max="15" value="1"></div>
+        <div class="campo"><label for="c-h">Hóspedes</label><input id="c-h" name="c_hospedes" type="number" min="1" max="30" value="4"></div>
+      </div>
+      <div class="campo"><span class="rot">Comodidades</span><div class="chips" id="c-com"></div></div>
+      <div class="ganho">Valor estimado da sua casa: <b id="c-pts" style="margin-left:4px">0 pts</b>/noite</div>
+      <label class="check"><input type="checkbox" id="c-aut">Moro de aluguel: tenho autorização por escrito do proprietário para emprestar o imóvel.</label>
+    </div>
+    <p id="sem-casa" class="msg msg-info" hidden>Sem problema: você pode entrar na comunidade agora e anunciar uma casa depois. Para viajar com pontos, será preciso ter uma casa ou quarto para receber membros.</p>
+  </fieldset>
+
+  <fieldset class="etapa" data-t="Fotos da casa">
+    <legend class="sr">Fotos</legend>
+    <p style="margin:18px 0">Anúncios completos têm pelo menos 5 fotos: fachada, sala, cozinha, cada quarto e banheiro. Use luz natural.</p>
+    <div class="fotos-grade" id="fotos"></div>
+    <p class="small" style="margin-top:12px">Nesta prévia, as fotos ficam apenas no seu navegador e não são enviadas.</p>
+  </fieldset>
+
+  <fieldset class="etapa" data-t="Quando e como você quer trocar">
+    <legend class="sr">Datas</legend>
+    <div class="campo" style="margin-top:18px"><span class="rot">Tipos de troca que você aceita</span><div class="chips"><label class="chip"><input type="checkbox" name="aceita" value="reciproca" checked>Recíproca</label><label class="chip"><input type="checkbox" name="aceita" value="pontos" checked>SwapPoints</label></div></div>
+    <div class="campo"><span class="rot">Quando sua casa costuma ficar livre</span><div class="chips" data-grupo="quando"></div></div>
+    <div class="campo"><label for="destino">Para onde você sonha ir?</label><input id="destino" name="destino" placeholder="Praia do Rosa, Gramado, Lisboa…"></div>
+  </fieldset>
+
+  <div class="etapa" id="fim" data-t="Você é membro fundador!">
+    <div class="ganho" style="font-size:16px" id="fim-pts"></div>
+    <div id="fim-msg"></div>
+    <div class="caixa" style="margin-top:20px" id="fim-ref" hidden><h3>Indique e ganhe <span data-cfg="pontos.indicacao|pts">200 pts</span> por amigo</h3><div class="campo" style="margin-top:12px"><input id="ref-link" readonly aria-label="Seu link de convite"></div><a class="btn btn-mata" href="indique.html">Ver programa de indicação</a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-coral" href="buscar.html">Explorar casas</a><a class="btn btn-linha" href="painel.html">Ver prévia do painel</a></div>
+  </div>
+
+  <div id="erro" aria-live="polite"></div>
+  <div class="etapa-acoes" id="acoes"><button type="button" class="btn btn-fantasma" id="voltar">Voltar</button><button class="btn btn-coral btn-lg" id="avancar">Continuar</button></div>
+</form>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+(function () {
+  const S = SWAP, $ = (id) => document.getElementById(id), form = $('onb');
+  const etapas = [...form.querySelectorAll('fieldset.etapa')], P = S.cfg.pontos;
+  let i = 0;
+  const grupos = { viaja: ['Sozinho(a)', 'Casal', 'Família com crianças', 'Amigos', 'Com pet'], idiomas: ['Português', 'Inglês', 'Espanhol', 'Francês', 'Italiano', 'Alemão'], quando: ['Verão', 'Carnaval', 'Semana Santa', 'Férias de julho', 'Feriados prolongados', 'Réveillon', 'Datas flexíveis'] };
+  form.querySelectorAll('[data-grupo]').forEach((g) => { const k = g.dataset.grupo; g.innerHTML = grupos[k].map((v, j) => `<label class="chip"><input type="checkbox" name="${k}" value="${v}"${k === 'idiomas' && j === 0 ? ' checked' : ''}>${v}</label>`).join(''); });
+  $('c-com').innerHTML = Object.entries(S.comodidades).map(([k, [t]]) => `<label class="chip"><input type="checkbox" name="com" value="${k}"${['wifi', 'cozinha'].includes(k) ? ' checked' : ''}>${t}</label>`).join('');
+  $('fotos').innerHTML = ['Fachada', 'Sala', 'Cozinha', 'Quarto', 'Banheiro', 'Área externa'].map((t, j) => `<label class="foto-slot"><input type="file" accept="image/*" hidden data-foto="${j}">+ ${t}</label>`).join('');
+  const ref = S.refDaUrl(); if (ref) S.store.set('ref', ref);
+
+  const marc = (n) => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map((x) => x.value);
+  const temCasa = () => marc('temcasa')[0] === 'sim';
+  const casa = () => ({ camas: +$('c-c').value || 1, banheiros: +$('c-b').value || 1, zona: +$('c-z').value, comod: marc('com') });
+  const nFotos = () => form.querySelectorAll('.foto-slot img').length;
+  function completude() {
+    const itens = [$('nome').value && $('email').validity.valid && $('cidade').value, $('bio').value.trim().length >= 80, marc('idiomas').length > 0,
+      temCasa() && $('c-cid').value.trim(), temCasa() && nFotos() >= 5, marc('quando').length > 0];
+    return Math.round((itens.filter(Boolean).length / itens.length) * 100);
+  }
+  function atualiza() {
+    $('barra').style.width = (i / etapas.length) * 100 + '%';
+    [...$('etapas').children].forEach((s, j) => s.classList.toggle('on', j <= i));
+    $('c-pts').textContent = S.pts(S.valorNoite(casa()));
+    $('casa-campos').hidden = !temCasa(); $('sem-casa').hidden = temCasa();
+    const c = completude(), g = $('ganho');
+    g.hidden = i === 0;
+    g.innerHTML = `Perfil ${c}% completo · ${S.pts(P.cadastro)} garantidos${c === 100 ? ` + ${S.pts(P.perfilCompleto)} pelo perfil completo` : ` · complete 100% para ganhar mais ${S.pts(P.perfilCompleto)}`}`;
+  }
+  function mostra(n) {
+    i = n; etapas.forEach((e, j) => e.classList.toggle('on', j === i));
+    $('onb-t').textContent = etapas[i].dataset.t; $('voltar').style.visibility = i ? 'visible' : 'hidden';
+    $('avancar').textContent = i === etapas.length - 1 ? 'Concluir pré-cadastro' : 'Continuar';
+    $('erro').innerHTML = ''; atualiza(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function valida() {
+    if (i === 0) {
+      if (!$('nome').value.trim() || !$('email').validity.valid || !$('email').value || !$('cidade').value.trim()) return 'Preencha nome, um e-mail válido e sua cidade.';
+      if (!$('lgpd').checked) return 'Para continuar, aceite os termos de uso e a política de privacidade.';
+    }
+    if (i === 2 && temCasa() && !$('c-cid').value.trim()) return 'Informe a cidade da casa.';
+    if (i === 4 && !marc('aceita').length) return 'Escolha pelo menos um tipo de troca.';
+    return '';
+  }
+  form.addEventListener('input', atualiza); form.addEventListener('change', atualiza);
+  $('voltar').addEventListener('click', () => mostra(i - 1));
+  form.addEventListener('change', (e) => {
+    const f = e.target.closest('[data-foto]');
+    if (!f || !f.files[0]) return;
+    const slot = f.parentElement, url = URL.createObjectURL(f.files[0]);
+    slot.querySelector('img')?.remove(); slot.insertAdjacentHTML('beforeend', `<img src="${url}" alt="">`); atualiza();
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = valida(); if (err) { $('erro').innerHTML = `<div class="msg msg-erro">${err}</div>`; return; }
+    if (i < etapas.length - 1) return mostra(i + 1);
+    if (form.site.value) return;
+    const btn = $('avancar'); btn.disabled = true; btn.textContent = 'Enviando…';
+    const c = completude();
+    const dados = { origem: 'cadastro', bio: $('bio').value, viaja: marc('viaja'), idiomas: marc('idiomas'), news: $('news').checked, tel: $('tel').value || null, completude: c,
+      casa: temCasa() ? { tipo: $('c-tipo').value, residencia: $('c-res').value, cidade: $('c-cid').value, zona: +$('c-z').value, quartos: +$('c-q').value, camas: +$('c-c').value, banheiros: +$('c-b').value, hospedes: +$('c-h').value, comodidades: marc('com'), inquilino_autorizado: $('c-aut').checked, fotos: nFotos() } : null,
+      aceita: marc('aceita'), quando: marc('quando') };
+    try {
+      const r = await S.api.entrarNaLista({ email: $('email').value.trim(), nome: $('nome').value.trim(), cidade: $('cidade').value.trim(), destino: $('destino').value.trim(), temCasa: temCasa(), ref: S.store.get('ref', null), dados });
+      etapas.forEach((x) => x.classList.remove('on')); $('fim').classList.add('on'); $('acoes').hidden = true; $('ganho').hidden = true; $('barra').style.width = '100%';
+      $('onb-t').textContent = $('fim').dataset.t;
+      const total = P.cadastro + (c === 100 ? P.perfilCompleto : 0);
+      $('fim-pts').textContent = `${S.pts(total)} reservados na sua conta · mais ${S.pts(P.assinatura)} quando ativar a assinatura`;
+      if (r.previa) {
+        $('fim-msg').innerHTML = '<div class="msg msg-info">Prévia do site: seus dados não foram enviados porque o backend ainda não está conectado. Nada foi salvo.</div>';
+      } else {
+        $('fim-msg').innerHTML = `<p class="lead">Você é o membro fundador nº <b>${Number(r.position).toLocaleString('pt-BR')}</b>. Avisaremos ${S.esc($('email').value)} assim que o acesso abrir.</p>`;
+        S.store.set('eu', { ref: r.referral_code, pos: r.position });
+        $('fim-ref').hidden = false; $('ref-link').value = location.href.replace(/[^/]*$/, '') + 'cadastro.html#convite-' + r.referral_code;
+      }
+    } catch (x) {
+      btn.disabled = false; btn.textContent = 'Concluir pré-cadastro';
+      $('erro').innerHTML = `<div class="msg msg-erro">${/inv[aá]lido/i.test(x.message) ? 'E-mail inválido.' : 'Não conseguimos concluir agora. Tente novamente em instantes.'}</div>`;
+    }
+  });
+  mostra(0);
+})();
+</script>
+</body>
+</html>

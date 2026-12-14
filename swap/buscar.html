@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorar casas · SWAP</title>
+<meta name="claude:search" content="Tela de busca de casas da SWAP, plataforma de troca de casas. Tem barra com destino, datas e pessoas, filtros laterais por tipo de troca, região, tipo de imóvel, quartos, pontos por noite e comodidades, ordenação e uma grade de anúncios ilustrados com favoritos.">
+<meta name="description" content="Busque casas para trocar por destino, datas, tipo de troca e comodidades.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<div class="faixa-demo">Prévia do produto com anúncios de demonstração. <a href="cadastro.html">Garanta sua vaga de fundador</a></div>
+<header data-swap-header data-ativo="buscar"></header>
+<main class="wrap">
+  <form class="busca" id="topo" role="search" style="max-width:none;margin-top:24px">
+    <label><span>Destino</span><input name="q" id="q" placeholder="Cidade, estado ou região" list="sug"></label>
+    <label><span>Chegada</span><input name="ida" id="ida" type="date"></label>
+    <label><span>Saída</span><input name="volta" id="volta" type="date"></label>
+    <label><span>Pessoas</span><select name="pessoas" id="pessoas"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8+</option></select></label>
+    <button class="btn btn-coral">Buscar</button>
+  </form>
+  <datalist id="sug"></datalist>
+
+  <div class="app-busca">
+    <aside class="filtros" aria-label="Filtros">
+      <h4>Tipo de troca</h4>
+      <div class="chips"><label class="chip"><input type="checkbox" name="troca" value="reciproca">Recíproca</label><label class="chip"><input type="checkbox" name="troca" value="pontos">SwapPoints</label></div>
+      <h4>Região</h4>
+      <div class="chips" id="f-reg"></div>
+      <h4>Tipo de imóvel</h4>
+      <div class="chips"><label class="chip"><input type="checkbox" name="tipo" value="Casa">Casa</label><label class="chip"><input type="checkbox" name="tipo" value="Apartamento">Apartamento</label><label class="chip"><input type="checkbox" name="tipo" value="Chalé">Chalé</label></div>
+      <h4>Quartos (mínimo)</h4>
+      <div class="chips" id="f-q"></div>
+      <h4>Pontos por noite (máximo): <span id="pmax-v"></span></h4>
+      <input type="range" id="pmax" min="60" max="400" step="10" value="400" aria-label="Pontos por noite, máximo">
+      <h4>Comodidades</h4>
+      <div class="chips" id="f-com"></div>
+      <h4>Outros</h4>
+      <label class="check"><input type="checkbox" id="so-fav">Só meus favoritos</label>
+      <label class="check"><input type="checkbox" checked disabled>Só membros verificados</label>
+      <button type="button" class="btn btn-linha btn-sm btn-bloco" id="limpar" style="margin-top:12px">Limpar filtros</button>
+    </aside>
+    <div>
+      <div class="barra-busca">
+        <div><h1 style="font-size:24px" id="titulo">Casas no Brasil</h1><p class="small" id="contagem"></p></div>
+        <label class="small" style="display:flex;gap:8px;align-items:center;font-weight:700;color:var(--noite)">Ordenar
+          <select id="ordem" style="padding:9px 12px;border:1.5px solid var(--linha);border-radius:999px;background:#fff"><option value="rel">Relevância</option><option value="pa">Menos pontos</option><option value="pd">Mais pontos</option><option value="cap">Maior capacidade</option></select>
+        </label>
+      </div>
+      <div class="grade grade-3" id="res"></div>
+    </div>
+  </div>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+(function () {
+  const S = SWAP, $ = (id) => document.getElementById(id);
+  const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  $('sug').innerHTML = [...new Set(S.casas.flatMap((h) => [h.cidade, h.regiao]))].map((c) => `<option value="${c}">`).join('');
+  $('f-reg').innerHTML = ['Nordeste', 'Sudeste', 'Sul', 'Centro-Oeste', 'Norte'].map((r) => `<label class="chip"><input type="checkbox" name="reg" value="${r}">${r}</label>`).join('');
+  $('f-q').innerHTML = [1, 2, 3, 4].map((n) => `<label class="chip"><input type="radio" name="qmin" value="${n}"${n === 1 ? ' checked' : ''}>${n}+</label>`).join('');
+  $('f-com').innerHTML = ['piscina', 'pe_na_areia', 'vista_mar', 'ar', 'pet', 'criancas', 'home_office', 'lareira', 'jardim', 'condominio'].map((k) => `<label class="chip"><input type="checkbox" name="com" value="${k}">${S.comodidades[k][0]}</label>`).join('');
+
+  const q0 = S.store.get('q', ''); if (q0) $('q').value = q0; S.store.set('q', '');
+  const f0 = S.store.get('filtro', ''); if (f0) { const i = document.querySelector(`#f-com input[value="${f0}"]`); if (i) i.checked = true; } S.store.set('filtro', '');
+
+  const marcados = (n) => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map((i) => i.value);
+  function render() {
+    const q = norm($('q').value), pessoas = +$('pessoas').value, troca = marcados('troca'), reg = marcados('reg'), tipo = marcados('tipo'), com = marcados('com');
+    const qmin = +(marcados('qmin')[0] || 1), pmax = +$('pmax').value, favs = S.favs(), soFav = $('so-fav').checked;
+    $('pmax-v').textContent = S.pts(pmax);
+    let r = S.casas.filter((h) =>
+      (!q || norm(h.cidade + ' ' + h.uf + ' ' + h.regiao + ' ' + h.titulo).includes(q)) && h.hospedes >= pessoas &&
+      (!troca.length || troca.some((t) => h.troca.includes(t))) && (!reg.length || reg.includes(h.regiao)) && (!tipo.length || tipo.includes(h.tipo)) &&
+      h.quartos >= qmin && h.pts <= pmax && com.every((c) => h.comod.includes(c)) && (!soFav || favs.includes(h.id)));
+    const o = $('ordem').value;
+    if (o === 'pa') r.sort((a, b) => a.pts - b.pts); else if (o === 'pd') r.sort((a, b) => b.pts - a.pts); else if (o === 'cap') r.sort((a, b) => b.hospedes - a.hospedes);
+    $('titulo').textContent = $('q').value.trim() ? `Casas em ${$('q').value.trim()}` : 'Casas no Brasil';
+    $('contagem').textContent = `${r.length} ${r.length === 1 ? 'casa encontrada' : 'casas encontradas'} · anúncios de demonstração`;
+    $('res').innerHTML = r.length ? r.map((h) => S.card(h)).join('') : `<div class="vazio" style="grid-column:1/-1"><h3>Nenhuma casa com esses filtros</h3><p style="margin:8px 0 16px">Tente outro destino ou remova alguns filtros.</p><button class="btn btn-mata" type="button" onclick="document.getElementById('limpar').click()">Limpar filtros</button></div>`;
+  }
+  document.querySelector('.filtros').addEventListener('change', render);
+  $('pmax').addEventListener('input', render);
+  $('ordem').addEventListener('change', render);
+  $('pessoas').addEventListener('change', render);
+  $('q').addEventListener('input', render);
+  $('topo').addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  $('limpar').addEventListener('click', () => { document.querySelectorAll('.filtros input:not([disabled])').forEach((i) => { if (i.type === 'range') i.value = 400; else i.checked = i.name === 'qmin' && i.value === '1'; }); $('q').value = ''; render(); });
+  $('res').addEventListener('click', (e) => { if (e.target.closest('[data-fav]') && $('so-fav').checked) setTimeout(render, 0); });
+  const hoje = new Date().toISOString().slice(0, 10); $('ida').min = hoje; $('volta').min = hoje;
+  $('ida').addEventListener('change', () => { $('volta').min = $('ida').value; });
+  render();
+})();
+</script>
+</body>
+</html>

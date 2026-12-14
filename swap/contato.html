@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fale com a SWAP · Contato, imprensa e parcerias</title>
+<meta name="claude:search" content="Página de contato da SWAP, plataforma de troca de casas, com formulário de mensagem, e-mail de atendimento e seções para imprensa, trabalhe conosco e parcerias.">
+<meta name="description" content="Fale com a SWAP: atendimento, imprensa, parcerias e vagas.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<header data-swap-header></header>
+<main>
+<section class="cab-pagina">
+  <div class="wrap">
+    <div class="migalha"><a href="index.html">Início</a> / Fale conosco</div>
+    <h1>Fale com a SWAP</h1>
+    <p class="lead">Respondemos em até dois dias úteis. Para dúvidas rápidas, veja antes a <a class="link" href="ajuda.html">central de ajuda</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duas" style="align-items:start">
+    <div class="caixa" style="padding:32px">
+      <h2 style="font-size:24px;margin-bottom:18px" id="ct-t">Envie uma mensagem</h2>
+      <form id="form-ct" novalidate aria-labelledby="ct-t">
+        <div class="campo"><label for="ct-n">Nome</label><input id="ct-n" name="nome" required autocomplete="name"></div>
+        <div class="campo"><label for="ct-e">E-mail</label><input id="ct-e" name="email" type="email" required autocomplete="email"></div>
+        <div class="campo"><label for="ct-a">Assunto</label><select id="ct-a" name="assunto"><option>Dúvida sobre a SWAP</option><option>Minha casa</option><option>Imprensa</option><option>Parcerias</option><option>Trabalhe conosco</option><option>Privacidade e dados pessoais</option><option>Outro</option></select></div>
+        <div class="campo"><label for="ct-m">Mensagem</label><textarea id="ct-m" name="mensagem" rows="5" required minlength="10"></textarea></div>
+        <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:16px"><input type="checkbox" name="lgpd" required> <span>Li a <a class="link" href="privacidade.html">política de privacidade</a> e autorizo o uso dos meus dados para responder a esta mensagem.</span></label>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn btn-mata btn-bloco">Enviar mensagem</button><div id="ct-msg" role="status"></div>
+      </form>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="caixa"><div data-ico="mensagem"></div><h3>Atendimento</h3><p>E-mail: <a class="link" data-email href="#">—</a></p><p class="small" style="margin-top:6px" data-wpp>WhatsApp de atendimento: disponível no lançamento.</p></div>
+      <div class="caixa" id="imprensa"><div data-ico="camera" data-cor="coral"></div><h3>Imprensa</h3><p>Pautas, entrevistas e material de marca. Escreva com o assunto “Imprensa”: o logotipo e as cores estão disponíveis em alta resolução.</p></div>
+      <div class="caixa" id="parcerias"><div data-ico="troca"></div><h3>Parcerias</h3><p>Seguradoras, empresas de turismo, condomínios, imobiliárias e marcas que queiram oferecer benefícios aos membros.</p></div>
+      <div class="caixa" id="vagas"><div data-ico="pessoas" data-cor="coral"></div><h3>Trabalhe conosco</h3><p>Ainda não temos vagas abertas. Se você trabalha com comunidade, produto ou atendimento e quer fazer parte do começo, mande uma mensagem com o assunto “Trabalhe conosco”.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+document.querySelectorAll('[data-ico]').forEach((el) => (el.outerHTML = SWAP.icone(el.dataset.ico, el.dataset.cor)));
+(function () {
+  const S = SWAP, em = S.cfg.contato.email, a = document.querySelector('[data-email]');
+  a.textContent = em; a.href = 'mailto:' + em;
+  if (S.cfg.contato.whatsapp) document.querySelector('[data-wpp]').innerHTML = `WhatsApp: <a class="link" href="https://wa.me/${S.cfg.contato.whatsapp.replace(/\D/g, '')}">${S.esc(S.cfg.contato.whatsapp)}</a>`;
+  const ass = { '#imprensa': 'Imprensa', '#parcerias': 'Parcerias', '#vagas': 'Trabalhe conosco' }[location.hash];
+  if (ass) document.getElementById('ct-a').value = ass;
+  const f = document.getElementById('form-ct'), msg = document.getElementById('ct-msg');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d.site) return;
+    if (!f.checkValidity()) { msg.innerHTML = '<div class="msg msg-erro">Preencha nome, e-mail válido, a mensagem (mínimo de 10 caracteres) e aceite a política de privacidade.</div>'; return; }
+    try {
+      const r = await S.api.enviarContato(d);
+      msg.innerHTML = r.previa ? `<div class="msg msg-info">Prévia do site: a mensagem não foi enviada porque o backend ainda não está conectado. Escreva para ${S.esc(em)}.</div>` : '<div class="msg msg-ok">Mensagem enviada. Respondemos em até dois dias úteis.</div>';
+      if (!r.previa) f.reset();
+    } catch (err) { msg.innerHTML = '<div class="msg msg-erro">Não conseguimos enviar agora. Tente de novo em instantes.</div>'; }
+  });
+})();
+</script>
+</body>
+</html>

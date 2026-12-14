@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indique um amigo · SWAP</title>
+<meta name="claude:search" content="Página do programa de indicação da SWAP, plataforma de troca de casas. Explica como convidar amigos, quantos pontos cada indicação rende, as regras do programa e permite copiar o link de convite.">
+<meta name="description" content="Convide amigos para a SWAP e ganhe SwapPoints por cada um que completar o perfil e o anúncio da casa.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<header data-swap-header></header>
+<main>
+<section class="cab-pagina">
+  <div class="wrap duas">
+    <div>
+      <div class="migalha"><a href="index.html">Início</a> / Indique um amigo</div>
+      <h1>Indique amigos, viaje mais</h1>
+      <p class="lead">Ganhe <b data-cfg="pontos.indicacao|pts">200 pts</b> por amigo que entrar na SWAP e completar o perfil e o anúncio da casa. Até <span data-cfg="pontos.indicacaoMax">10</span> amigos: são até <b id="max"></b>.</p>
+    </div>
+    <div class="caixa">
+      <h3>Seu link de convite</h3>
+      <p style="margin:6px 0 16px" id="conv-txt">Seu link pessoal aparece aqui depois do seu pré-cadastro.</p>
+      <div class="campo"><input id="conv-link" readonly placeholder="Faça o pré-cadastro para gerar seu link" aria-label="Link de convite"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-mata" id="copiar" disabled>Copiar link</button><a class="btn btn-linha" id="zap" href="cadastro.html">Fazer pré-cadastro</a></div>
+      <div id="conv-msg" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Como funciona</span><h2>Três passos</h2></div>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Compartilhe seu link</h3><p>Mande para quem tem casa e gosta de viajar: família, amigos, colegas de trabalho.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Seu amigo se cadastra</h3><p>Ele cria a conta pelo seu link e completa o perfil e o anúncio da casa a 100%.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Os pontos caem na sua conta</h3><p><span data-cfg="pontos.indicacao|pts">200 pts</span> para você, prontos para a próxima troca.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-areia">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Regras</span><h2>Regras do programa</h2></div>
+    <div class="faq center">
+      <details><summary>Quem conta como indicação válida?</summary><div><p>Uma pessoa que ainda não tinha conta na SWAP, que se cadastrou pelo seu link e completou perfil e anúncio da casa a 100%, com verificação de identidade aprovada.</p></div></details>
+      <details><summary>Existe limite?</summary><div><p>Sim: até <span data-cfg="pontos.indicacaoMax">10</span> indicações válidas por membro. Depois disso, você continua podendo convidar, mas sem pontos extras.</p></div></details>
+      <details><summary>Posso criar contas para mim mesmo?</summary><div><p>Não. Contas duplicadas, casas fictícias ou qualquer tentativa de fraude anulam os pontos e podem levar à exclusão da conta.</p></div></details>
+      <details><summary>Os pontos de indicação expiram?</summary><div><p>Seguem as mesmas regras dos outros SwapPoints: não expiram enquanto sua conta estiver ativa e não podem ser trocados por dinheiro.</p></div></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+(function () {
+  const S = SWAP, $ = (id) => document.getElementById(id);
+  $('max').textContent = S.pts(S.cfg.pontos.indicacao * S.cfg.pontos.indicacaoMax);
+  const eu = S.store.get('eu', null);
+  if (eu && eu.ref) {
+    const link = location.href.replace(/[^/]*$/, '') + 'cadastro.html#convite-' + eu.ref;
+    $('conv-link').value = link; $('copiar').disabled = false; $('conv-txt').textContent = 'Compartilhe este link. Cada amigo que completar o cadastro rende pontos para você.';
+    const z = $('zap'); z.textContent = 'Enviar no WhatsApp'; z.href = 'https://wa.me/?text=' + encodeURIComponent('Estou na SWAP, uma comunidade de troca de casas para viajar sem pagar hospedagem. Entra pelo meu link: ' + link);
+  }
+  $('copiar').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('conv-link').value); $('conv-msg').innerHTML = '<div class="msg msg-ok">Link copiado.</div>'; }
+    catch (e) { $('conv-link').select(); $('conv-msg').innerHTML = '<div class="msg msg-info">Selecionamos o link: copie com Ctrl+C.</div>'; }
+  });
+})();
+</script>
+</body>
+</html>

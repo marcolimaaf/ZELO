@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidade SWAP · Pessoas que abrem a porta de casa</title>
+<meta name="claude:search" content="Página da comunidade SWAP, plataforma de troca de casas: valores da comunidade (compartilhar, confiança, respeito, autenticidade, hospitalidade), espaços de troca entre membros, programa de embaixadores locais e newsletter.">
+<meta name="description" content="Os valores, os encontros e os embaixadores da comunidade SWAP de troca de casas.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<header data-swap-header></header>
+<main>
+<section class="cab-pagina">
+  <div class="wrap">
+    <div class="migalha"><a href="index.html">Início</a> / Comunidade</div>
+    <h1>Uma comunidade que abre a porta de casa</h1>
+    <p class="lead">A SWAP é feita de pessoas que confiam umas nas outras. Sem hotel, sem anfitrião profissional: gente de verdade, morando em casas de verdade.</p><a class="btn btn-coral" href="cadastro.html" style="margin-top:24px">Fazer parte</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">O que nos une</span><h2>Nossos valores</h2></div>
+    <div class="grade grade-3">
+      <div class="caixa surge"><div data-ico="troca"></div><h3>Compartilhar</h3><p>Uma casa vazia nas férias pode ser a viagem de outra família. Trocar é usar melhor o que já existe.</p></div>
+      <div class="caixa surge"><div data-ico="escudo"></div><h3>Confiança</h3><p>Perfis verificados, conversas registradas e avaliações dos dois lados. A confiança é construída troca a troca.</p></div>
+      <div class="caixa surge"><div data-ico="chave"></div><h3>Respeito</h3><p>Cuidamos da casa do outro como gostaríamos que cuidassem da nossa: regras combinadas são regras cumpridas.</p></div>
+      <div class="caixa surge"><div data-ico="camera" data-cor="coral"></div><h3>Autenticidade</h3><p>Fotos reais, descrições honestas. Anunciamos a casa como ela é, com seus charmes e seus limites.</p></div>
+      <div class="caixa surge"><div data-ico="casa" data-cor="coral"></div><h3>Hospitalidade</h3><p>Um bilhete com as melhores padarias do bairro vale mais que qualquer guia. Receber bem faz parte da troca.</p></div>
+      <div class="caixa surge"><div data-ico="folha" data-cor="coral"></div><h3>Viagem consciente</h3><p>Usar casas que já existem reduz a pressão sobre bairros turísticos e coloca o viajante na rotina local.</p></div>
+    </div>
+    <p class="center" style="margin-top:28px"><a class="link" href="codigo-de-conduta.html">Leia o código de conduta da comunidade</a></p>
+  </div>
+</section>
+<section class="bg-areia">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Espaços da comunidade</span><h2>Onde os membros se encontram</h2></div>
+    <div class="grade grade-3">
+      <div class="caixa"><h3>Grupo dos fundadores</h3><p>Os primeiros membros ajudam a decidir regras, destinos prioritários e recursos do aplicativo. Convite enviado por e-mail após o pré-cadastro.</p></div>
+      <div class="caixa"><h3>Encontros locais</h3><p>Cafés e almoços entre membros da mesma cidade, para trocar dicas e combinar trocas. Os primeiros acontecem depois do lançamento.</p></div>
+      <div class="caixa"><h3>Histórias de troca</h3><p>Relatos, fotos e roteiros de quem já trocou, publicados no blog e nas redes com autorização dos membros.</p></div>
+    </div>
+  </div>
+</section>
+<section id="embaixadores">
+  <div class="wrap duas">
+    <div><span class="eyebrow">Programa de embaixadores</span><h2>Represente a SWAP na sua cidade</h2>
+      <p class="lead" style="margin:14px 0 18px">Embaixadores ajudam novos membros a montar o anúncio, organizam encontros e são a primeira referência da comunidade na sua região.</p>
+      <ul class="lista-check"><li>Assinatura anual por nossa conta enquanto estiver ativo</li><li>SwapPoints extras por novos membros ajudados</li><li>Acesso antecipado a recursos e destinos novos</li></ul></div>
+    <div class="caixa" style="padding:32px">
+      <h3 id="news-t">Quero participar</h3><p style="margin:6px 0 18px">Receba novidades da comunidade e saiba quando abrirmos o programa de embaixadores.</p>
+      <form id="form-news" novalidate aria-labelledby="news-t">
+        <div class="campo"><label for="nw-n">Nome</label><input id="nw-n" name="nome" required autocomplete="name"></div>
+        <div class="campo"><label for="nw-e">E-mail</label><input id="nw-e" name="email" type="email" required autocomplete="email"></div>
+        <div class="campo"><label for="nw-c">Cidade</label><input id="nw-c" name="cidade" autocomplete="address-level2"></div>
+        <label class="chip" style="margin-bottom:12px"><input type="checkbox" name="embaixador" value="sim"> Tenho interesse em ser embaixador</label>
+        <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:16px"><input type="checkbox" name="lgpd" required> <span>Concordo com a <a class="link" href="privacidade.html">política de privacidade</a> e aceito receber e-mails da SWAP. Posso cancelar quando quiser.</span></label>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn btn-mata btn-bloco">Quero receber</button><div id="news-msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="bg-mata">
+  <div class="wrap center">
+    <h2>Sua casa vale uma viagem</h2>
+    <p class="lead" style="margin:14px auto 26px">Cadastre-se grátis, anuncie sua casa e entre como membro fundador.</p>
+    <a class="btn btn-coral btn-lg" href="cadastro.html">Cadastre-se grátis</a>
+  </div>
+</section>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+document.querySelectorAll('[data-ico]').forEach((el) => (el.outerHTML = SWAP.icone(el.dataset.ico, el.dataset.cor)));
+(function () {
+  const S = SWAP, f = document.getElementById('form-news'), msg = document.getElementById('news-msg');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d.site) return;
+    if (!f.checkValidity()) { msg.innerHTML = '<div class="msg msg-erro">Preencha nome, e-mail válido e aceite a política de privacidade.</div>'; return; }
+    try {
+      const r = await S.api.entrarNaLista({ email: d.email, nome: d.nome, cidade: d.cidade, ref: S.refDaUrl(), dados: { origem: 'comunidade', embaixador: d.embaixador === 'sim' } });
+      msg.innerHTML = r.previa ? '<div class="msg msg-info">Prévia do site: os dados não foram enviados porque o backend ainda não está conectado.</div>' : '<div class="msg msg-ok">Pronto! Você vai receber as novidades da comunidade.</div>';
+      if (!r.previa) f.reset();
+    } catch (err) { msg.innerHTML = '<div class="msg msg-erro">Não conseguimos enviar agora. Tente de novo em instantes.</div>'; }
+  });
+})();
+</script>
+</body>
+</html>

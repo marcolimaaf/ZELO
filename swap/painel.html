@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu painel · SWAP</title>
+<meta name="claude:search" content="Painel do membro da SWAP, plataforma de troca de casas, em modo demonstração. Abas para visão geral com saldo de pontos, minhas trocas com status e linha do tempo, mensagens, calendário da casa, extrato de SwapPoints, assinatura e verificação de identidade.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swap.css">
+</head>
+<body>
+<div class="faixa-demo">Painel de demonstração com dados fictícios. <a href="cadastro.html">Faça seu pré-cadastro</a></div>
+<header data-swap-header></header>
+<main class="wrap painel">
+  <nav class="painel-nav" role="tablist" aria-label="Seções do painel">
+    <button role="tab" id="n1" aria-controls="s1" aria-selected="true">Visão geral</button>
+    <button role="tab" id="n2" aria-controls="s2">Minhas trocas</button>
+    <button role="tab" id="n3" aria-controls="s3">Mensagens</button>
+    <button role="tab" id="n4" aria-controls="s4">Minha casa e calendário</button>
+    <button role="tab" id="n5" aria-controls="s5">SwapPoints</button>
+    <button role="tab" id="n6" aria-controls="s6">Assinatura</button>
+    <button role="tab" id="n7" aria-controls="s7">Verificação</button>
+  </nav>
+  <div>
+    <section role="tabpanel" id="s1" aria-labelledby="n1" style="padding:0">
+      <h1 style="font-size:30px;margin-bottom:6px">Olá, Marina</h1><p style="margin-bottom:24px">Membro fundador · Salvador, BA</p>
+      <div class="kpis"><div class="kpi"><p class="small">Saldo de SwapPoints</p><p class="numero" id="k-saldo"></p></div><div class="kpi"><p class="small">Trocas confirmadas</p><p class="numero">2</p></div><div class="kpi"><p class="small">Perfil completo</p><p class="numero">100%</p></div></div>
+      <div class="caixa" style="margin-bottom:16px"><h3>Próximos passos</h3><ul class="lista-check" style="margin-top:12px"><li>Responder ao pedido do Rafael (Praia do Rosa → Itacimirim, 12 a 19/01)</li><li>Atualizar o calendário de março</li><li>Avaliar a troca com a Helena (Paraty)</li></ul></div>
+      <div class="caixa"><h3>Pedido aguardando você</h3><div id="pendente" style="margin-top:14px"></div></div>
+    </section>
+    <section role="tabpanel" id="s2" aria-labelledby="n2" style="padding:0" hidden>
+      <h2 style="font-size:26px;margin-bottom:18px">Minhas trocas</h2><div id="trocas"></div>
+      <div class="caixa" style="margin-top:20px"><h3 style="margin-bottom:16px">Etapas da troca com o Rafael</h3>
+        <ol class="linha-tempo"><li><b>Pedido recebido</b>12 a 19 de janeiro, 4 hóspedes, troca recíproca não simultânea.</li><li><b>Sua pré-aprovação</b>Aceite, recuse ou sugira outras datas.</li><li><b>Confirmação do Rafael</b>Caução pré-autorizada e datas bloqueadas.</li><li><b>Endereço liberado</b>Vocês combinam chaves e chegada.</li><li><b>Finalização</b>48 horas após a saída, avaliações liberadas.</li></ol></div>
+    </section>
+    <section role="tabpanel" id="s3" aria-labelledby="n3" style="padding:0" hidden>
+      <h2 style="font-size:26px;margin-bottom:18px">Mensagens</h2>
+      <div class="caixa" style="display:grid;gap:12px">
+        <div class="msg msg-info" style="margin:0;max-width:80%"><b>Rafael:</b> Oi, Marina! Somos um casal com dois filhos. Adoraríamos passar uma semana em Itacimirim em janeiro. Você toparia vir para a Praia do Rosa em março?</div>
+        <div class="msg msg-ok" style="margin:0;max-width:80%;justify-self:end"><b>Você:</b> Oi, Rafael! Topo sim. Março é ótimo para a gente. Me manda as datas que te mando o pedido de volta.</div>
+        <div class="msg msg-info" style="margin:0;max-width:80%"><b>Rafael:</b> Perfeito! Acabei de enviar o pedido para 12 a 19/01.</div>
+        <form onsubmit="event.preventDefault();SWAP.aviso(this,'Prévia: o envio de mensagens abre no lançamento.')" style="display:flex;gap:10px"><input style="flex:1;padding:12px 16px;border:1.5px solid var(--linha);border-radius:999px" placeholder="Escreva uma mensagem" aria-label="Mensagem"><button class="btn btn-mata">Enviar</button></form>
+        <p class="small">Por segurança, telefones e e-mails só aparecem depois da confirmação da troca.</p>
+      </div>
+    </section>
+    <section role="tabpanel" id="s4" aria-labelledby="n4" style="padding:0" hidden>
+      <h2 style="font-size:26px;margin-bottom:18px">Minha casa</h2><div class="grade grade-2" id="minha-casa"></div>
+    </section>
+    <section role="tabpanel" id="s5" aria-labelledby="n5" style="padding:0" hidden>
+      <h2 style="font-size:26px;margin-bottom:18px">Extrato de SwapPoints</h2>
+      <table class="tabela"><thead><tr><th>Data</th><th>Movimento</th><th style="text-align:right">Pontos</th></tr></thead><tbody id="extrato"></tbody></table>
+    </section>
+    <section role="tabpanel" id="s6" aria-labelledby="n6" style="padding:0" hidden>
+      <h2 style="font-size:26px;margin-bottom:18px">Assinatura</h2>
+      <div class="preco-card" style="max-width:480px"><span class="selo-fundador">Fundador</span><p class="small" style="font-weight:800">Status</p><p class="numero" style="font-size:28px;margin:6px 0">Ativa até 14/12/2027</p><p>Plano anual · <span data-cfg="precoFundador|brl">R$ 195</span> no primeiro ano · renovação por <span data-cfg="precoAnual|brl">R$ 390</span></p><button class="btn btn-linha" style="margin-top:18px" onclick="SWAP.aviso(this,'Prévia: pagamentos abrem no lançamento.')">Gerenciar pagamento</button></div>
+    </section>
+    <section role="tabpanel" id="s7" aria-labelledby="n7" style="padding:0" hidden>
+      <h2 style="font-size:26px;margin-bottom:18px">Verificação</h2>
+      <div class="grade grade-3">
+        <div class="caixa"><span class="status st-confirmada">Aprovado</span><h3 style="margin-top:10px">Documento com foto</h3><p>RG ou CNH conferidos.</p></div>
+        <div class="caixa"><span class="status st-confirmada">Aprovado</span><h3 style="margin-top:10px">Selfie</h3><p>Comparada com a foto do documento.</p></div>
+        <div class="caixa"><span class="status st-pendente">Em análise</span><h3 style="margin-top:10px">Endereço da casa</h3><p>Conta de luz ou água em seu nome.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer data-swap-footer></footer>
+<script src="assets/swap.js"></script>
+<script>
+(function () {
+  const S = SWAP, $ = (id) => document.getElementById(id), casa = S.casa('itacimirim');
+  const mov = [['10/12', 'Hospedagem: Diego (São Paulo), 3 noites', casa.pts * 3], ['02/12', 'Estadia: Tiradentes, 2 noites', -S.casa('tiradentes').pts * 2], ['20/11', 'Bônus de assinatura', S.cfg.pontos.assinatura], ['18/11', 'Perfil e casa 100% completos', S.cfg.pontos.perfilCompleto], ['18/11', 'Boas-vindas', S.cfg.pontos.cadastro]];
+  $('extrato').innerHTML = mov.map(([d, t, p]) => `<tr><td>${d}</td><td>${t}</td><td style="text-align:right;font-weight:800;color:${p < 0 ? 'var(--coral-2)' : 'var(--mata)'}">${p > 0 ? '+' : '−'} ${S.pts(Math.abs(p))}</td></tr>`).join('');
+  $('k-saldo').textContent = S.pts(mov.reduce((a, m) => a + m[2], 0));
+  const item = (h, txt, st, cls, acao) => `<div class="troca-item"><div class="arte">${S.cena(h.cena, h.v)}</div><div><b style="color:var(--noite)">${h.cidade}, ${h.uf}</b><p class="small">${txt}</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="status ${cls}">${st}</span>${acao || ''}</div></div>`;
+  const acoes = '<button class="btn btn-mata btn-sm" data-acao>Pré-aprovar</button><button class="btn btn-linha btn-sm" data-acao>Sugerir datas</button>';
+  $('pendente').innerHTML = item(S.casa('praia-do-rosa'), 'Rafael quer vir para Itacimirim · 12 a 19/01 · recíproca não simultânea', 'Aguardando você', 'st-pendente', acoes);
+  $('trocas').innerHTML = item(S.casa('praia-do-rosa'), 'Rafael → sua casa · 12 a 19/01 · recíproca', 'Aguardando você', 'st-pendente', acoes) +
+    item(S.casa('paraty'), 'Você → casa da Helena · 05 a 09/02 · SwapPoints', 'Confirmada', 'st-confirmada') +
+    item(S.casa('tiradentes'), 'Você → casa da Joana · 30/11 a 02/12 · SwapPoints', 'Concluída', 'st-concluida', '<button class="btn btn-linha btn-sm" data-acao>Avaliar</button>') +
+    item(S.casa('buzios'), 'Fernanda → sua casa · 20 a 23/11 · recíproca', 'Cancelada pela outra parte', 'st-cancelada');
+  $('minha-casa').innerHTML = S.card(casa) + `<div class="caixa"><h3>Calendário</h3><p style="margin:8px 0 14px">Datas abertas aparecem primeiro nas buscas. Mantenha os próximos 3 meses atualizados.</p><ul class="lista-check"><li>Janeiro: 12 a 19 (pedido em análise)</li><li>Fevereiro: livre para SwapPoints</li><li>Março: livre para recíproca</li></ul><button class="btn btn-mata" style="margin-top:16px" data-acao>Editar anúncio</button></div>`;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-acao]'); if (b) S.aviso(b, 'Prévia: esta ação estará disponível no lançamento.'); });
+})();
+</script>
+</body>
+</html>

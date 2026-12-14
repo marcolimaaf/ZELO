@@ -12,7 +12,7 @@
     caucao: 1500,
     cancelamento: { porNoite: 400, maxNoites: 7, antecedenciaDias: 14 },
     selecao: { valorMinimo: 3000000, caucao: 5000, porNoite: 1000, maxNoites: 14 },
-    contato: { email: 'contato@swapcasa.com.br', whatsapp: '' },
+    contato: { email: 'contato@useswap.com.br', whatsapp: '' },
     redes: { instagram: '', tiktok: '', youtube: '' },
   };
 

@@ -36,20 +36,20 @@ Consulta feita no registro.br (RDAP) em 14/12/2026:
 |---|---|
 | swap.com.br | **Registrado** por terceiro (desde 20/01/2022) |
 | swaphome.com.br, swapbr.com.br | Registrados |
-| **swapcasa.com.br** | **Livre** |
+| **useswap.com.br** | **Livre** (confirmado de novo em 14/12/2026) — **escolhido** |
+| swapcasa.com.br | Livre |
 | swapcasas.com.br | Livre |
-| useswap.com.br | Livre |
 | vaiswap.com.br | Livre |
 | swaptrip.com.br | Livre |
 | swaplar.com.br, meuswap.com.br | Não foi possível confirmar |
 
-**Recomendação:** registrar **swapcasa.com.br** (principal, já usado no e-mail `contato@swapcasa.com.br`
-do site) e **swapcasas.com.br** (proteção contra erro de digitação, redirecionando para o principal).
+**Decisão:** o domínio principal é **useswap.com.br** (o site já usa o e-mail `contato@useswap.com.br`).
+Opcional: registrar também **swapcasa.com.br** como proteção, redirecionando para o principal.
 Custo: R$ 40 por ano cada.
 
 Passo a passo (precisa ser feito por você, com CPF ou CNPJ):
 1. Entrar em registro.br com sua conta (ou criar uma).
-2. Pesquisar `swapcasa.com.br` → Registrar → titular: o CNPJ da empresa, se já existir; senão, seu CPF
+2. Pesquisar `useswap.com.br` → Registrar → titular: o CNPJ da empresa, se já existir; senão, seu CPF
    (dá para transferir para o CNPJ depois).
 3. Pagar o boleto ou Pix. A ativação sai em minutos.
 
@@ -59,10 +59,10 @@ Este repositório já publica o site do escritório em `zelodefesa.com.br` (arqu
 GitHub Pages aceita **um domínio por repositório**. Opções:
 
 - **Recomendada:** criar um repositório próprio (por exemplo `swap-site`), copiar a pasta `swap/` para a
-  raiz dele, criar um arquivo `CNAME` com `swapcasa.com.br` e ativar o GitHub Pages.
+  raiz dele, criar um arquivo `CNAME` com `useswap.com.br` e ativar o GitHub Pages.
 - No registro.br, em DNS, apontar o domínio para o GitHub Pages:
   `A` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 e `CNAME www` → `<usuario>.github.io`.
-- E-mail `contato@swapcasa.com.br`: Google Workspace ou Zoho Mail (este tem plano gratuito), com os registros
+- E-mail `contato@useswap.com.br`: Google Workspace ou Zoho Mail (este tem plano gratuito), com os registros
   MX, SPF, DKIM e DMARC que o provedor indicar.
 
 ## 3. Marca no INPI
@@ -82,10 +82,10 @@ GitHub Pages aceita **um domínio por repositório**. Opções:
 Não foi possível verificar a disponibilidade dos perfis daqui (as redes bloqueiam consultas automáticas).
 Ordem de preferência para tentar, igual em todas as redes:
 
-1. **@swapcasa** (combina com o domínio)
-2. @swapcasas
-3. @swap.casa (Instagram e TikTok aceitam ponto)
-4. @useswap
+1. **@useswap** (combina com o domínio)
+2. @useswap.br (Instagram e TikTok aceitam ponto)
+3. @useswapbr
+4. @swapcasa
 
 Use o mesmo nome em Instagram, TikTok, YouTube, Threads, LinkedIn (página da empresa) e X. Quando criar,
 preencha `SWAP.cfg.redes` em `swap/assets/swap.js`: os ícones aparecem sozinhos no rodapé do site.
@@ -152,8 +152,8 @@ perguntas e respostas sobre segurança.
 
 ## 7. Próximos passos que dependem de você
 
-1. Registrar **swapcasa.com.br** e **swapcasas.com.br** no registro.br.
-2. Criar os perfis **@swapcasa** nas redes (ou o próximo disponível da lista).
+1. Registrar **useswap.com.br** no registro.br (opcional: swapcasa.com.br como proteção).
+2. Criar os perfis **@useswap** nas redes (ou o próximo disponível da lista).
 3. Abrir o CNPJ e decidir o titular da marca; pedir a busca de anterioridade no INPI.
 4. Criar o projeto no Supabase e colar a URL e a chave anon em `swap/assets/swap.js` (ver `backend/README.md`).
 5. Revisar as minutas legais.

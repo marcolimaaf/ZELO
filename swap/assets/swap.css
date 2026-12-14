@@ -26,7 +26,7 @@ h3{font-size:19px;letter-spacing:-.01em;line-height:1.25}
 p{color:var(--mudo)}
 .lead{font-size:18px;color:var(--mudo);max-width:620px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mata);margin-bottom:14px}
-.eyebrow::before{content:'';width:22px;height:2px;background:var(--coral);border-radius:2px}
+.eyebrow::before{content:none}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 .muted{color:var(--mudo)}.small{font-size:13px}
 section{padding:88px 0}

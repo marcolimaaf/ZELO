@@ -4,14 +4,14 @@
 
   /* ── Regras de negócio: altere aqui e o site inteiro acompanha ── */
   SWAP.cfg = {
-    precoAnual: 390,
-    precoFundador: 195,
-    parcelas: 6,
+    // Taxa por troca, paga por quem viaja (na recíproca, cada lado paga a sua). Sem assinatura.
+    taxa: { porNoite: 15, minimo: 49, maximo: 290 },
+    parcelas: 3,
     vagasFundador: 1000,
-    pontos: { cadastro: 100, perfilCompleto: 500, assinatura: 400, indicacao: 200, indicacaoMax: 10, noiteMin: 60, noiteMax: 400 },
+    pontos: { cadastro: 100, perfilCompleto: 500, primeiraTroca: 400, indicacao: 200, indicacaoMax: 10, noiteMin: 60, noiteMax: 400 },
     caucao: 1500,
     cancelamento: { porNoite: 400, maxNoites: 7, antecedenciaDias: 14 },
-    selecao: { preco: 2900, valorMinimo: 3000000, caucao: 5000, porNoite: 1000, maxNoites: 14 },
+    selecao: { taxaPorNoite: 45, taxaMinimo: 150, valorMinimo: 3000000, caucao: 5000, porNoite: 1000, maxNoites: 14 },
     contato: { email: 'contato@swapcasa.com.br', whatsapp: '' },
     redes: { instagram: '', tiktok: '', youtube: '' },
   };
@@ -22,6 +22,9 @@
   const brl = (n) => 'R$ ' + Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const pts = (n) => Number(n).toLocaleString('pt-BR') + ' pts';
   SWAP.brl = brl;
+  /* Taxa da plataforma para uma troca de n noites */
+  SWAP.taxa = (n, selecao) => selecao ? Math.max(SWAP.cfg.selecao.taxaMinimo, n * SWAP.cfg.selecao.taxaPorNoite)
+    : Math.min(SWAP.cfg.taxa.maximo, Math.max(SWAP.cfg.taxa.minimo, n * SWAP.cfg.taxa.porNoite));
   SWAP.pts = pts;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   SWAP.esc = esc;
@@ -122,6 +125,9 @@
     H('ilhabela', 'Casa no alto com vista para o canal', 'Ilhabela', 'SP', 'Sudeste', 'praia', 4, 'Casa', 3, 4, 3, 6, 2, ['wifi', 'vista_mar', 'piscina', 'jardim', 'home_office'], ['pontos'], A('Renato', 'Santos, SP', '#FF6A4D', 2, 4.8, 'Português, inglês'), 'Piscina de borda com vista para o canal de São Sebastião. Escritório com fibra para quem trabalha remoto.'),
     H('pipa', 'Bangalô perto da Baía dos Golfinhos', 'Pipa', 'RN', 'Nordeste', 'praia', 0, 'Casa', 1, 2, 1, 3, 2, ['wifi', 'ar', 'jardim', 'cozinha'], ['reciproca', 'pontos'], A('Tainá', 'Natal, RN', '#0F5C4F', 1, 5, 'Português, inglês'), 'Bangalô de casal num jardim com saguis, a 7 minutos a pé do centrinho.'),
     H('alto-paraiso', 'Casa de campo no cerrado', 'Alto Paraíso', 'GO', 'Centro-Oeste', 'campo', 1, 'Casa', 3, 4, 2, 6, 1, ['wifi', 'jardim', 'lareira', 'pet', 'criancas', 'cozinha'], ['reciproca', 'pontos'], A('Lucas', 'Brasília, DF', '#8A4B2F', 3, 4.9, 'Português'), 'Chácara a 5 km da cidade, porta de entrada para a Chapada dos Veadeiros. Horta, redes e lareira.'),
+    H('lisboa', 'Apartamento com varanda em Alfama', 'Lisboa', 'Portugal', 'Exterior', 'historica', 2, 'Apartamento', 2, 3, 1, 4, 2, ['wifi', 'home_office', 'lavadora', 'cozinha'], ['reciproca', 'pontos'], A('Inês', 'Lisboa, Portugal', '#3E5A73', 3, 5, 'Português, inglês'), 'Apartamento num prédio antigo restaurado, com varanda virada para o Tejo e o elétrico 28 na esquina.'),
+    H('buenos-aires', 'Apartamento clássico em Palermo', 'Buenos Aires', 'Argentina', 'Exterior', 'cidade', 3, 'Apartamento', 2, 2, 2, 4, 2, ['wifi', 'ar', 'home_office', 'lavadora', 'cozinha'], ['reciproca', 'pontos'], A('Martín', 'Buenos Aires, Argentina', '#8A4B2F', 4, 4.9, 'Espanhol, inglês, português'), 'Pé-direito alto, piso de madeira e uma sacada sobre uma rua arborizada, perto dos cafés e das praças de Palermo.'),
+    H('jose-ignacio', 'Casa de praia em José Ignacio', 'José Ignacio', 'Uruguai', 'Exterior', 'praia', 1, 'Casa', 3, 4, 2, 6, 2, ['wifi', 'vista_mar', 'churrasqueira', 'lareira', 'jardim', 'cozinha'], ['reciproca'], A('Sofía', 'Montevidéu, Uruguai', '#0F5C4F', 2, 5, 'Espanhol, inglês'), 'Casa de madeira a duas quadras do farol, com parrilla no quintal e lareira para as noites de vento.'),
     H('bonito', 'Casa com quintal perto dos rios', 'Bonito', 'MS', 'Centro-Oeste', 'campo', 2, 'Casa', 2, 3, 2, 5, 1, ['wifi', 'ar', 'churrasqueira', 'jardim', 'garagem'], ['pontos'], A('Ana', 'Campo Grande, MS', '#3E5A73', 2, 5, 'Português, espanhol'), 'Casa térrea com quintal e churrasqueira, ponto de partida para as flutuações no Rio da Prata.'),
   ];
   SWAP.casas.forEach((h) => (h.pts = SWAP.valorNoite(h)));
@@ -191,7 +197,7 @@
     return `<div class="wrap"><div class="ftr-top"><div class="ftr-marca"><img src="brand/logo-negativo.svg" alt="SWAP" width="150" height="30"><p>Troca de casas entre pessoas que confiam umas nas outras. Viaje pelo Brasil e pelo mundo sem pagar hospedagem.</p>` +
       (redes.length ? `<div class="ftr-sociais">${redes.map(([k, u]) => `<a href="${esc(u)}" aria-label="${k}"><svg viewBox="0 0 24 24">${SOCIAL[k]}</svg></a>`).join('')}</div>` : `<p class="small" style="margin-top:14px">Redes sociais: em breve.</p>`) + `</div>` +
       col('Empresa', [['sobre.html', 'Sobre nós'], ['sobre.html#impacto', 'Impacto'], ['contato.html#imprensa', 'Imprensa'], ['contato.html#vagas', 'Trabalhe conosco'], ['contato.html#parcerias', 'Parcerias']]) +
-      col('Destinos', [['destinos.html#nordeste', 'Nordeste'], ['destinos.html#sudeste', 'Sudeste'], ['destinos.html#sul', 'Sul'], ['destinos.html#centro-oeste', 'Centro-Oeste'], ['destinos.html#norte', 'Norte'], ['destinos.html#mundo', 'Mundo (em breve)']]) +
+      col('Destinos', [['destinos.html#nordeste', 'Nordeste'], ['destinos.html#sudeste', 'Sudeste'], ['destinos.html#sul', 'Sul'], ['destinos.html#centro-oeste', 'Centro-Oeste'], ['destinos.html#norte', 'Norte'], ['destinos.html#mundo', 'Exterior']]) +
       col('Descubra a SWAP', [['como-funciona.html', 'Como funciona?'], ['precos.html', 'Quanto custa?'], ['swappoints.html', 'Como funcionam os SwapPoints?'], ['comunidade.html', 'Comunidade'], ['indique.html', 'Indique um amigo'], ['dicas.html', 'Dicas e guias'], ['app.html', 'Aplicativo']]) +
       col('Suporte', [['ajuda.html', 'Central de ajuda'], ['garantias.html', 'Garantias'], ['ajuda.html#seguranca', 'Segurança e golpes'], ['contato.html', 'Fale conosco']]) +
       col('SWAP Seleção', [['selecao.html', 'O que é a Seleção?'], ['selecao.html#precos', 'Vantagens e preço'], ['selecao.html#garantias', 'Garantias Seleção'], ['selecao.html#elegivel', 'Minha casa é elegível?']]) +

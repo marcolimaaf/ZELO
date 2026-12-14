@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SWAP · Troca de casas para viajar sem pagar hospedagem</title>
 <meta name="claude:search" content="Site completo da SWAP, uma plataforma brasileira de troca de casas para férias. A home tem busca por destino, vitrine de casas ilustradas, como funciona em três passos, trocas recíprocas e por pontos, programa premium e destinos. Visual verde-mata, coral e areia, no estilo de um marketplace de viagens como HomeExchange ou Airbnb.">
-<meta name="description" content="Troque de casa com outros membros e viaje pelo Brasil sem pagar hospedagem. Trocas ilimitadas com uma assinatura anual. Cadastro gratuito.">
+<meta name="description" content="Troque de casa com outros membros e viaje pelo Brasil e pelo mundo sem pagar hospedagem. Cadastro gratuito, sem assinatura: só uma taxa por troca.">
 <meta name="theme-color" content="#0F5C4F">
 <meta property="og:title" content="SWAP · Sua casa é o seu passaporte">
-<meta property="og:description" content="Troca de casas para viajar pelo Brasil sem pagar hospedagem.">
+<meta property="og:description" content="Troca de casas para viajar pelo Brasil e pelo mundo sem pagar hospedagem.">
 <meta property="og:image" content="brand/og.png">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -25,7 +25,7 @@
     <div>
       <span class="eyebrow">Pré-lançamento · vagas de membro fundador</span>
       <h1>Sua casa é o seu <em>passaporte</em>.</h1>
-      <p class="lead">Troque de casa com outros membros e viaje pelo Brasil sem pagar hospedagem. Uma assinatura anual, trocas ilimitadas e uma comunidade verificada.</p>
+      <p class="lead">Troque de casa com outros membros e viaje pelo Brasil e pelo mundo sem pagar hospedagem. Sem assinatura: você só paga uma taxa quando a troca é confirmada.</p>
       <form class="busca" id="busca-hero" role="search">
         <label><span>Destino</span><input name="q" placeholder="Praia do Rosa, Gramado…" list="destinos-sug"></label>
         <label><span>Quando</span><input name="quando" placeholder="Qualquer data"></label>
@@ -35,7 +35,7 @@
       <datalist id="destinos-sug"></datalist>
       <div class="hero-fatos">
         <span><i>✓</i>Cadastro gratuito</span>
-        <span><i>✓</i><em style="font-style:normal">Trocas ilimitadas por <b data-cfg="precoAnual|brl">R$ 390</b>/ano</em></span>
+        <span><i>✓</i><em style="font-style:normal">Sem assinatura: taxa só quando trocar</em></span>
         <span><i>✓</i>Verificação de identidade incluída</span>
       </div>
     </div>
@@ -46,7 +46,7 @@
 <section>
   <div class="wrap">
     <div class="cab-linha">
-      <div><span class="eyebrow">A vitrine</span><h2>Casas com história, de norte a sul</h2><p class="lead" style="margin-top:10px">Cada casa tem a cara de quem mora nela. Você não fica num quarto padronizado: fica num lar.</p><span class="aviso-demo">● Anúncios de demonstração — as primeiras casas reais entram no lançamento</span></div>
+      <div><span class="eyebrow">A vitrine</span><h2>Casas com história, do Brasil e de fora</h2><p class="lead" style="margin-top:10px">Cada casa tem a cara de quem mora nela. Você não fica num quarto padronizado: fica num lar.</p><span class="aviso-demo">● Anúncios de demonstração — as primeiras casas reais entram no lançamento</span></div>
       <div class="trilho-ctrl"><button data-trilho="vitrine" data-dir="prev" aria-label="Anteriores">←</button><button data-trilho="vitrine" data-dir="next" aria-label="Próximas">→</button></div>
     </div>
     <div class="trilho" id="vitrine"></div>
@@ -55,13 +55,13 @@
 
 <section class="bg-areia">
   <div class="wrap">
-    <div class="sec-head center"><span class="eyebrow">Como funciona</span><h2>Abrir sua casa ao Brasil é simples</h2></div>
+    <div class="sec-head center"><span class="eyebrow">Como funciona</span><h2>Abrir sua casa ao mundo é simples</h2></div>
     <div class="passos">
       <div class="passo surge"><div class="num">1</div><h3>Crie sua conta e anuncie sua casa</h3><p>O cadastro é gratuito. Conte quem você é, mostre sua casa e marque as datas em que ela fica livre. Perfil completo vale <b data-cfg="pontos.perfilCompleto|pts">500 pts</b>.</p></div>
       <div class="passo surge"><div class="num">2</div><h3>Encontre a troca certa para você</h3><p>Troque diretamente com outro membro, nas mesmas datas ou em datas diferentes, ou use SwapPoints para ficar em qualquer casa, sem depender de reciprocidade.</p></div>
       <div class="passo surge"><div class="num">3</div><h3>Viaje com tranquilidade</h3><p>Membros verificados, caução para proteger o anfitrião, apoio em caso de cancelamento e um time humano para resolver imprevistos.</p></div>
     </div>
-    <p class="center" style="margin-top:28px"><a class="link" href="precos.html">O que está incluído na assinatura?</a></p>
+    <p class="center" style="margin-top:28px"><a class="link" href="precos.html">Quanto custa uma troca?</a></p>
   </div>
 </section>
 
@@ -143,9 +143,9 @@
       <p class="lead" style="margin-top:16px">Ainda não temos avaliações para mostrar — estamos começando. Quem entra agora ajuda a formar a comunidade e recebe condições que não vão se repetir.</p>
     </div>
     <ul class="lista-check">
-      <li>Primeiro ano por <b data-cfg="precoFundador|brl">R$ 195</b> (em vez de <span data-cfg="precoAnual|brl">R$ 390</span>)</li>
+      <li><b>Primeira troca sem taxa</b></li>
       <li>Selo de membro fundador no perfil, para sempre</li>
-      <li><b data-cfg="pontos.perfilCompleto|pts">500 pts</b> ao completar perfil e casa, mais <b data-cfg="pontos.assinatura|pts">400 pts</b> ao ativar a assinatura</li>
+      <li><b data-cfg="pontos.perfilCompleto|pts">500 pts</b> ao completar perfil e casa, mais <b data-cfg="pontos.primeiraTroca|pts">400 pts</b> na primeira troca</li>
       <li>Canal direto com os fundadores para decidir o que vem a seguir</li>
       <li><a class="btn btn-coral" href="cadastro.html" style="margin-top:8px">Garantir minha vaga</a></li>
     </ul>
@@ -154,7 +154,7 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head center"><span class="eyebrow">Destinos</span><h2>De Itacimirim a Gramado. E além.</h2><p class="lead">Começamos pelo Brasil. A expansão internacional vem em seguida.</p></div>
+    <div class="sec-head center"><span class="eyebrow">Destinos</span><h2>De Itacimirim a Lisboa.</h2><p class="lead">Troque dentro do Brasil ou com quem mora fora.</p></div>
     <div class="grade" id="destinos"></div>
     <p class="center" style="margin-top:28px"><a class="btn btn-linha" href="destinos.html">Todos os destinos</a></p>
   </div>
@@ -163,7 +163,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="banda-cta">
-      <div><h2>Sua próxima viagem começa abrindo a sua porta</h2><p>Cadastre-se grátis. Você só paga a assinatura quando confirmar a sua primeira troca.</p></div>
+      <div><h2>Sua próxima viagem começa abrindo a sua porta</h2><p>Cadastre-se grátis. Sem assinatura: você só paga uma taxa quando uma troca é confirmada.</p></div>
       <div class="acoes"><a class="btn btn-coral btn-lg" href="cadastro.html">Cadastre-se grátis</a><a class="btn btn-claro btn-lg" href="como-funciona.html">Como funciona</a></div>
       <img class="onda" src="brand/simbolo-negativo.svg" alt="">
     </div>

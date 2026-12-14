@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Destinos · Casas para trocar pelo Brasil · SWAP</title>
-<meta name="claude:search" content="Página de destinos da SWAP, plataforma de troca de casas, organizada por região do Brasil (Nordeste, Sudeste, Sul, Centro-Oeste, Norte) com casas de demonstração e atalhos por estado, mais a expansão internacional prevista.">
-<meta name="description" content="Casas para trocar no Nordeste, Sudeste, Sul, Centro-Oeste e Norte do Brasil. Em breve, no mundo.">
+<title>Destinos · Casas para trocar no Brasil e no exterior · SWAP</title>
+<meta name="claude:search" content="Página de destinos da SWAP, plataforma de troca de casas, organizada por região do Brasil (Nordeste, Sudeste, Sul, Centro-Oeste, Norte) e exterior, com casas de demonstração e atalhos por estado.">
+<meta name="description" content="Casas para trocar no Nordeste, Sudeste, Sul, Centro-Oeste, Norte e no exterior.">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,19 +18,18 @@
   <div class="wrap">
     <div class="migalha"><a href="index.html">Início</a> / Destinos</div>
     <h1>Para onde você quer ir?</h1>
-    <p class="lead">Praia, serra, cidade grande ou cidade histórica. Escolha uma região e veja casas para trocar.</p><nav class="chips" style="margin-top:24px" aria-label="Regiões"><a class="chip" href="#nordeste">Nordeste</a><a class="chip" href="#sudeste">Sudeste</a><a class="chip" href="#sul">Sul</a><a class="chip" href="#centro-oeste">Centro-Oeste</a><a class="chip" href="#norte">Norte</a><a class="chip" href="#mundo">Mundo</a></nav>
+    <p class="lead">Praia, serra, cidade grande ou cidade histórica. Escolha uma região e veja casas para trocar.</p><nav class="chips" style="margin-top:24px" aria-label="Regiões"><a class="chip" href="#nordeste">Nordeste</a><a class="chip" href="#sudeste">Sudeste</a><a class="chip" href="#sul">Sul</a><a class="chip" href="#centro-oeste">Centro-Oeste</a><a class="chip" href="#norte">Norte</a><a class="chip" href="#mundo">Exterior</a></nav>
   </div>
 </section>
 
 <div class="wrap" style="padding-top:20px"><div class="msg msg-info">As casas abaixo são exemplos ilustrativos da plataforma. Os anúncios reais aparecem a partir do lançamento.</div></div>
 <div id="regioes"></div>
 <section id="mundo" class="bg-noite">
-  <div class="wrap duas">
-    <div><span class="eyebrow" style="color:var(--coral)">Em breve</span><h2>SWAP pelo mundo</h2>
-      <p class="lead" style="margin-top:14px">Começamos pelo Brasil para garantir boa oferta de casas em cada destino. A abertura internacional começa por Portugal, Argentina, Uruguai e Chile, onde há muita procura por casas brasileiras.</p>
-      <p style="margin-top:14px">Quer trocar com alguém de fora? Conte para onde no pré-cadastro: usamos essa resposta para decidir a ordem dos países.</p>
-      <a class="btn btn-coral" style="margin-top:22px" href="cadastro.html">Quero trocar fora do Brasil</a></div>
-    <div class="grade grade-2" id="mundo-lista"></div>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow" style="color:var(--coral)">Exterior</span><h2>Troque com quem mora fora</h2>
+      <p class="lead" style="margin-top:14px">Casas em qualquer país podem entrar na SWAP. Uma família de Lisboa pode passar o verão na sua casa de praia enquanto você conhece a cidade dela, e a taxa é a mesma das trocas no Brasil.</p></div>
+    <div class="grade" id="mundo-lista"></div>
+    <a class="btn btn-coral" style="margin-top:28px" href="cadastro.html">Quero trocar fora do Brasil</a>
   </div>
 </section>
 <section class="bg-mata">
@@ -62,7 +61,7 @@ document.querySelectorAll('[data-ico]').forEach((el) => (el.outerHTML = SWAP.ico
     return `<section id="${id}"${i % 2 ? ' class="bg-areia"' : ''}><div class="wrap"><div class="sec-head"><span class="eyebrow">${casas.length} ${casas.length === 1 ? 'casa' : 'casas'} de exemplo</span><h2>${nome}</h2><p class="lead" style="margin-top:10px">${txt}</p>` +
       `<div class="chips" style="margin-top:18px">${ufs.map((u) => `<button class="chip" type="button" data-uf="${NOME[u]}">${NOME[u]}</button>`).join('')}</div></div>${lista}</div></section>`;
   }).join('');
-  document.getElementById('mundo-lista').innerHTML = [['Portugal', 'cidade', 2], ['Argentina', 'serra', 1], ['Uruguai', 'praia', 4], ['Chile', 'chapada', 0]].map(([p, c, v]) => `<div class="card-casa"><div class="arte">${S.cena(c, v)}<div class="tags"><span class="tag tag-coral">Em breve</span></div></div><div class="corpo"><h3>${p}</h3></div></div>`).join('');
+  document.getElementById('mundo-lista').innerHTML = S.casas.filter((h) => h.regiao === 'Exterior').map((h) => S.card(h)).join('');
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-uf]'); if (b) S.irParaBusca(b.dataset.uf); });
 })();
 </script>

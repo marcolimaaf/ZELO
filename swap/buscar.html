@@ -45,7 +45,7 @@
     </aside>
     <div>
       <div class="barra-busca">
-        <div><h1 style="font-size:24px" id="titulo">Casas no Brasil</h1><p class="small" id="contagem"></p></div>
+        <div><h1 style="font-size:24px" id="titulo">Casas para trocar</h1><p class="small" id="contagem"></p></div>
         <label class="small" style="display:flex;gap:8px;align-items:center;font-weight:700;color:var(--noite)">Ordenar
           <select id="ordem" style="padding:9px 12px;border:1.5px solid var(--linha);border-radius:999px;background:#fff"><option value="rel">Relevância</option><option value="pa">Menos pontos</option><option value="pd">Mais pontos</option><option value="cap">Maior capacidade</option></select>
         </label>
@@ -61,7 +61,7 @@
   const S = SWAP, $ = (id) => document.getElementById(id);
   const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   $('sug').innerHTML = [...new Set(S.casas.flatMap((h) => [h.cidade, h.regiao]))].map((c) => `<option value="${c}">`).join('');
-  $('f-reg').innerHTML = ['Nordeste', 'Sudeste', 'Sul', 'Centro-Oeste', 'Norte'].map((r) => `<label class="chip"><input type="checkbox" name="reg" value="${r}">${r}</label>`).join('');
+  $('f-reg').innerHTML = ['Nordeste', 'Sudeste', 'Sul', 'Centro-Oeste', 'Norte', 'Exterior'].map((r) => `<label class="chip"><input type="checkbox" name="reg" value="${r}">${r}</label>`).join('');
   $('f-q').innerHTML = [1, 2, 3, 4].map((n) => `<label class="chip"><input type="radio" name="qmin" value="${n}"${n === 1 ? ' checked' : ''}>${n}+</label>`).join('');
   $('f-com').innerHTML = ['piscina', 'pe_na_areia', 'vista_mar', 'ar', 'pet', 'criancas', 'home_office', 'lareira', 'jardim', 'condominio'].map((k) => `<label class="chip"><input type="checkbox" name="com" value="${k}">${S.comodidades[k][0]}</label>`).join('');
 
@@ -79,7 +79,7 @@
       h.quartos >= qmin && h.pts <= pmax && com.every((c) => h.comod.includes(c)) && (!soFav || favs.includes(h.id)));
     const o = $('ordem').value;
     if (o === 'pa') r.sort((a, b) => a.pts - b.pts); else if (o === 'pd') r.sort((a, b) => b.pts - a.pts); else if (o === 'cap') r.sort((a, b) => b.hospedes - a.hospedes);
-    $('titulo').textContent = $('q').value.trim() ? `Casas em ${$('q').value.trim()}` : 'Casas no Brasil';
+    $('titulo').textContent = $('q').value.trim() ? `Casas em ${$('q').value.trim()}` : 'Casas para trocar';
     $('contagem').textContent = `${r.length} ${r.length === 1 ? 'casa encontrada' : 'casas encontradas'} · anúncios de demonstração`;
     $('res').innerHTML = r.length ? r.map((h) => S.card(h)).join('') : `<div class="vazio" style="grid-column:1/-1"><h3>Nenhuma casa com esses filtros</h3><p style="margin:8px 0 16px">Tente outro destino ou remova alguns filtros.</p><button class="btn btn-mata" type="button" onclick="document.getElementById('limpar').click()">Limpar filtros</button></div>`;
   }

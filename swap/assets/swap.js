@@ -4,14 +4,14 @@
 
   /* ── Regras de negócio: altere aqui e o site inteiro acompanha ── */
   SWAP.cfg = {
-    // Taxa por troca, paga por quem viaja (na recíproca, cada lado paga a sua). Sem assinatura.
-    taxa: { porNoite: 15, minimo: 49, maximo: 290 },
+    // Taxa fixa por troca, paga por quem viaja (na recíproca, cada lado paga a sua). Sem assinatura.
+    taxa: { valor: 100 },
     parcelas: 3,
     vagasFundador: 1000,
     pontos: { cadastro: 100, perfilCompleto: 500, primeiraTroca: 400, indicacao: 200, indicacaoMax: 10, noiteMin: 60, noiteMax: 400 },
     caucao: 1500,
     cancelamento: { porNoite: 400, maxNoites: 7, antecedenciaDias: 14 },
-    selecao: { taxaPorNoite: 45, taxaMinimo: 150, valorMinimo: 3000000, caucao: 5000, porNoite: 1000, maxNoites: 14 },
+    selecao: { valorMinimo: 3000000, caucao: 5000, porNoite: 1000, maxNoites: 14 },
     contato: { email: 'contato@swapcasa.com.br', whatsapp: '' },
     redes: { instagram: '', tiktok: '', youtube: '' },
   };
@@ -23,8 +23,7 @@
   const pts = (n) => Number(n).toLocaleString('pt-BR') + ' pts';
   SWAP.brl = brl;
   /* Taxa da plataforma para uma troca de n noites */
-  SWAP.taxa = (n, selecao) => selecao ? Math.max(SWAP.cfg.selecao.taxaMinimo, n * SWAP.cfg.selecao.taxaPorNoite)
-    : Math.min(SWAP.cfg.taxa.maximo, Math.max(SWAP.cfg.taxa.minimo, n * SWAP.cfg.taxa.porNoite));
+  SWAP.taxa = () => SWAP.cfg.taxa.valor;
   SWAP.pts = pts;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   SWAP.esc = esc;

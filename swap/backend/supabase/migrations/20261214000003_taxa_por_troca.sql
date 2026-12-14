@@ -1,5 +1,6 @@
 -- SWAP · modelo de cobrança por troca (sem assinatura) e casas no exterior.
--- Quem viaja paga uma taxa à plataforma quando a troca é confirmada; na recíproca, cada lado paga a sua.
+-- Quem viaja paga uma taxa fixa à plataforma quando a troca é confirmada; na recíproca, cada lado paga a sua.
+-- Cancelamento do hóspede com menos de 14 dias: a taxa não é devolvida.
 -- Valores em centavos, espelhando SWAP.cfg.taxa em assets/swap.js.
 
 -- ───────────── Sai a assinatura ─────────────
@@ -48,11 +49,11 @@ begin
 end; $$;
 
 -- ───────────── Taxa ─────────────
--- Padrão: R$ 15 por noite, mínimo R$ 49, máximo R$ 290. Seleção: R$ 45 por noite, mínimo R$ 150.
+-- Taxa fixa de R$ 100 por troca, para cada viajante, qualquer que seja a duração (inclusive Seleção).
+-- Os parâmetros ficam para permitir variar a taxa no futuro sem mudar quem a chama.
 create or replace function public.exchange_fee_cents(p_noites int, p_selecao boolean default false)
 returns int language sql immutable parallel safe as $$
-  select case when p_selecao then greatest(15000, p_noites * 4500)
-              else least(29000, greatest(4900, p_noites * 1500)) end;
+  select 10000;
 $$;
 
 create table public.payments (

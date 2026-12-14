@@ -14,7 +14,7 @@ supabase/
     20261214000003_taxa_por_troca.sql  cobrança por troca (sem assinatura) e casas no exterior
   tests/
     stub_supabase.sql             simula o mínimo do Supabase (roles e auth) num Postgres comum
-    test_fluxos.sql               64 testes de ponta a ponta das regras de negócio
+    test_fluxos.sql               62 testes de ponta a ponta das regras de negócio
 ```
 
 ## Colocar no ar (cerca de 15 minutos)
@@ -48,10 +48,10 @@ select cron.schedule('swap-diario', '15 6 * * *', $$select public.run_daily_jobs
 |---|---|
 | Valor da casa em pontos/noite (mesma fórmula do site, conferida nas 16 casas de exemplo) | `home_points_value`, coluna `homes.pts_noite` |
 | Bônus: 100 no cadastro, 500 com perfil completo, 400 na primeira troca, 200 por indicação (máx. 10) | `grant_bonus`, `handle_new_user`, `reward_referral` |
-| Taxa por troca: R$ 15/noite, mín. R$ 49, máx. R$ 290 (Seleção: R$ 45/noite, mín. R$ 150); paga por quem viaja; na recíproca, cada lado paga a sua | `exchange_fee_cents`, `start_payment`, tabela `payments` |
+| Taxa fixa de R$ 100 por troca (inclusive Seleção); paga por quem viaja; na recíproca, cada lado paga a sua | `exchange_fee_cents`, `start_payment`, tabela `payments` |
 | Fundador: primeira troca sem taxa | `start_payment` |
 | Troca só é confirmada quando todas as taxas foram pagas | `mark_payment_paid` → `finalize_exchange` |
-| Taxa devolvida se o anfitrião cancelar ou se o hóspede cancelar com 14 dias ou mais | `cancel_exchange` (status `reembolsar`) |
+| Taxa devolvida se o anfitrião cancelar ou se o hóspede cancelar com 14 dias ou mais; com menos de 14 dias, não é devolvida | `cancel_exchange` (status `reembolsar`) |
 | Casas no exterior (`pais` ISO, sem UF) | colunas `homes.pais`, `regiao = 'Exterior'` |
 | Máximo de 30 noites por troca | `check` em `exchanges` e `request_exchange` |
 | Fluxo solicitada → pré-aprovada → (pagamento) → confirmada → concluída | `request_exchange`, `respond_exchange`, `start_payment`, `run_daily_jobs` |

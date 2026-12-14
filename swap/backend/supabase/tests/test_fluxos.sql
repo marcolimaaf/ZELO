@@ -60,10 +60,8 @@ update homes set status = 'publicada';  -- equipe aprova
 select pg_temp.ok((select pts_noite from homes where id = '10000000-0000-0000-0000-00000000000a') = 255, 'pts_noite calculado na tabela');
 
 -- ── taxa por troca ──
-select pg_temp.ok(public.exchange_fee_cents(2) = 4900, 'taxa mínima R$ 49');
-select pg_temp.ok(public.exchange_fee_cents(7) = 10500, '7 noites = R$ 105');
-select pg_temp.ok(public.exchange_fee_cents(30) = 29000, 'teto de R$ 290');
-select pg_temp.ok(public.exchange_fee_cents(2, true) = 15000 and public.exchange_fee_cents(7, true) = 31500, 'taxa Seleção');
+select pg_temp.ok(public.exchange_fee_cents(2) = 10000 and public.exchange_fee_cents(30) = 10000, 'taxa fixa de R$ 100');
+select pg_temp.ok(public.exchange_fee_cents(7, true) = 10000, 'Seleção com a mesma taxa');
 
 -- ── casas no exterior ──
 set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000c';
@@ -94,7 +92,7 @@ select pg_temp.ok(public.respond_exchange(current_setting('t.ex')::uuid, true) =
 select pg_temp.falha(format($$select public.start_payment(%L)$$, current_setting('t.ex')), 'não encontrada', 'anfitriã não paga troca com pontos');
 set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
 select set_config('t.pg', (public.start_payment(current_setting('t.ex')::uuid) ->> 'payment_id'), false);
-select pg_temp.ok((select valor_centavos from payments where id = current_setting('t.pg')::bigint) = 4900 and (select status from exchanges) = 'pre_aprovada', 'taxa de R$ 49 pendente, troca aguarda pagamento');
+select pg_temp.ok((select valor_centavos from payments where id = current_setting('t.pg')::bigint) = 10000 and (select status from exchanges) = 'pre_aprovada', 'taxa de R$ 100 pendente, troca aguarda pagamento');
 select pg_temp.ok((public.start_payment(current_setting('t.ex')::uuid) ->> 'payment_id') = current_setting('t.pg'), 'repetir não cria segunda cobrança');
 select pg_temp.falha(format($$select public.mark_payment_paid(%s, 'x')$$, current_setting('t.pg')), 'permission denied', 'cliente não marca pagamento como pago');
 reset role; set request.jwt.claim.sub = '';
@@ -134,7 +132,7 @@ select set_config('t.pr', public.start_payment(current_setting('t.rec')::uuid) -
 set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
 select set_config('t.pm', public.start_payment(current_setting('t.rec')::uuid) ->> 'payment_id', false);
 reset role; set request.jwt.claim.sub = '';
-select pg_temp.ok((select sum(valor_centavos) from payments where exchange_id = current_setting('t.rec')::uuid) = 2 * 10500, 'duas taxas de R$ 105 (7 noites)');
+select pg_temp.ok((select sum(valor_centavos) from payments where exchange_id = current_setting('t.rec')::uuid) = 2 * 10000, 'duas taxas de R$ 100, uma por família');
 select pg_temp.ok(public.mark_payment_paid(current_setting('t.pm')::bigint, 'gw-2') = 'aguardando_pagamento', 'um lado pago: ainda aguarda o outro');
 select pg_temp.ok(public.mark_payment_paid(current_setting('t.pr')::bigint, 'gw-3') = 'confirmada', 'os dois pagos: troca confirmada');
 
@@ -154,7 +152,7 @@ set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b'; select publi
 set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000c';
 select set_config('t.p3', public.start_payment(current_setting('t.ex3')::uuid) ->> 'payment_id', false);
 reset role; set request.jwt.claim.sub = '';
-select pg_temp.ok((select valor_centavos from payments where id = current_setting('t.p3')::bigint) = 4900, 'segunda troca do fundador paga taxa');
+select pg_temp.ok((select valor_centavos from payments where id = current_setting('t.p3')::bigint) = 10000, 'segunda troca do fundador paga taxa');
 select public.mark_payment_paid(current_setting('t.p3')::bigint, 'gw-4');
 set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
 select pg_temp.ok(public.cancel_exchange(current_setting('t.ex3')::uuid) = 'cancelada_anfitriao', 'anfitrião cancela');

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quanto custa a SWAP? · Taxa por troca</title>
-<meta name="claude:search" content="Página de preços da SWAP, plataforma de troca de casas. Explica que não há assinatura: o cadastro é gratuito e a plataforma cobra uma taxa por troca confirmada, calculada por noite com mínimo e máximo. Inclui simulador da taxa comparado com hospedagem tradicional, benefício de membro fundador e perguntas frequentes sobre pagamento e reembolso.">
+<meta name="claude:search" content="Página de preços da SWAP, plataforma de troca de casas. Explica que não há assinatura: o cadastro é gratuito e a plataforma cobra uma taxa por troca confirmada, em valor fixo. Inclui simulador da taxa comparado com hospedagem tradicional, benefício de membro fundador e perguntas frequentes sobre pagamento e reembolso.">
 <meta name="description" content="Sem assinatura e sem mensalidade. Cadastro gratuito e uma taxa só quando a troca é confirmada.">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,9 +28,9 @@
     </div>
     <div class="preco-card">
       <span class="selo-fundador">Taxa por troca</span>
-      <p class="small" style="font-weight:800;color:var(--noite)">Por noite de estadia</p>
-      <div class="valor"><span data-cfg="taxa.porNoite|brl">R$ 15</span> <small>/noite</small></div>
-      <p style="margin:8px 0 20px">Mínimo de <b data-cfg="taxa.minimo|brl">R$ 49</b> e máximo de <b data-cfg="taxa.maximo|brl">R$ 290</b> por troca, qualquer que seja o tamanho do grupo. Em até <span data-cfg="parcelas">3</span>x no cartão ou à vista no Pix.</p>
+      <p class="small" style="font-weight:800;color:var(--noite)">Por troca confirmada</p>
+      <div class="valor"><span data-cfg="taxa.valor|brl">R$ 100</span> <small>/troca</small></div>
+      <p style="margin:8px 0 20px">Valor fixo, qualquer que seja a duração da estadia ou o tamanho do grupo. Em até <span data-cfg="parcelas">3</span>x no cartão ou à vista no Pix.</p>
       <ul class="lista-check">
         <li>Caução e garantias em todas as trocas</li>
         <li>Verificação de identidade incluída</li>
@@ -44,7 +44,7 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head center"><span class="eyebrow">Exemplos</span><h2>Quanto fica a taxa de uma troca</h2></div>
+    <div class="sec-head center"><span class="eyebrow">Exemplos</span><h2>Quanto mais longa a troca, menos pesa a taxa</h2></div>
     <div class="grade grade-3" id="exemplos"></div>
     <p class="center small" style="margin-top:20px">Na troca recíproca, cada família paga a taxa da própria estadia. Na troca com SwapPoints, só quem viaja paga.</p>
   </div>
@@ -87,13 +87,13 @@
     <div class="sec-head center"><span class="eyebrow">Perguntas frequentes</span><h2>Pagamento e taxa</h2></div>
     <div class="faq center">
       <details><summary>Preciso pagar assinatura ou mensalidade?</summary><div><p>Não. A SWAP cobra apenas uma taxa por troca confirmada. Quem não troca, não paga nada.</p></div></details>
-      <details><summary>Como a taxa é calculada?</summary><div><p><span data-cfg="taxa.porNoite|brl">R$ 15</span> por noite, com mínimo de <span data-cfg="taxa.minimo|brl">R$ 49</span> e máximo de <span data-cfg="taxa.maximo|brl">R$ 290</span> por troca. O número de pessoas não muda o valor.</p></div></details>
+      <details><summary>Quanto é a taxa?</summary><div><p><span data-cfg="taxa.valor|brl">R$ 100</span> por troca confirmada. A duração da estadia e o número de pessoas não mudam o valor.</p></div></details>
       <details><summary>Quem paga a taxa?</summary><div><p>Quem viaja. Na troca recíproca, cada família paga a taxa da sua estadia; na troca com SwapPoints, só o hóspede paga. Quem recebe não paga nada.</p></div></details>
       <details><summary>Quando eu pago?</summary><div><p>Na confirmação da troca, depois que o anfitrião aceitou o pedido. Antes disso, tudo é gratuito.</p></div></details>
       <details><summary>E se a troca for cancelada?</summary><div><p>Se o anfitrião cancelar, devolvemos a taxa integralmente. Se você cancelar com <span data-cfg="cancelamento.antecedenciaDias">14</span> dias ou mais de antecedência, também. Com menos de <span data-cfg="cancelamento.antecedenciaDias">14</span> dias, a taxa não é devolvida.</p></div></details>
       <details><summary>Vale para trocas no exterior?</summary><div><p>Sim, a taxa é a mesma para trocas no Brasil e fora dele, cobrada em reais.</p></div></details>
       <details><summary>Posso parcelar?</summary><div><p>Sim, em até <span data-cfg="parcelas">3</span>x no cartão de crédito. No Pix, o pagamento é à vista.</p></div></details>
-      <details><summary>Existe taxa diferente para casas de alto padrão?</summary><div><p>Sim. Na <a class="link" href="selecao.html">SWAP Seleção</a> a taxa é de <span data-cfg="selecao.taxaPorNoite|brl">R$ 45</span> por noite, com garantias ampliadas e atendimento dedicado.</p></div></details>
+      <details><summary>A taxa é diferente para casas de alto padrão?</summary><div><p>Não. Na <a class="link" href="selecao.html">SWAP Seleção</a> a taxa é a mesma, com garantias ampliadas e atendimento dedicado.</p></div></details>
     </div>
   </div>
 </section>
@@ -103,10 +103,10 @@
 <script>
 (function () {
   const S = SWAP, $ = (id) => document.getElementById(id);
-  $('exemplos').innerHTML = [[2, 'Fim de semana'], [7, 'Uma semana'], [21, 'Três semanas']].map(([n, t]) => `<div class="caixa center"><p class="small" style="font-weight:800">${t} · ${n} noites</p><p class="numero" style="font-size:36px;margin:8px 0">${S.brl(S.taxa(n))}</p><p>${S.brl(Math.round(S.taxa(n) / n))} por noite</p></div>`).join('');
+  $('exemplos').innerHTML = [[2, 'Fim de semana'], [7, 'Uma semana'], [21, 'Três semanas']].map(([n, t]) => `<div class="caixa center"><p class="small" style="font-weight:800">${t} · ${n} noites</p><p class="numero" style="font-size:36px;margin:8px 0">${S.brl(S.taxa())}</p><p>equivale a ${S.brl(Math.round(S.taxa() / n))} por noite</p></div>`).join('');
   function calc() {
     const d = +$('c-dest').value, p = +$('c-p').value, n = +$('c-n').value, quartos = Math.ceil(p / 2);
-    const hotel = d * quartos * n, taxa = S.taxa(n);
+    const hotel = d * quartos * n, taxa = S.taxa();
     $('c-pv').textContent = p; $('c-nv').textContent = n;
     $('c-taxa').textContent = S.brl(taxa);
     $('c-info').textContent = `Em hotel ou pousada: cerca de ${S.brl(hotel)} (${quartos} ${quartos > 1 ? 'quartos' : 'quarto'} × ${n} noites). Diferença de ${S.brl(hotel - taxa)}.`;

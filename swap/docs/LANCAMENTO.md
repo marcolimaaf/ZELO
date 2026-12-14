@@ -18,7 +18,7 @@ Documento de trabalho. Status em 14/12/2026.
 |---|---|
 | Página inicial com busca, vitrine, “como funciona”, dois tipos de troca, categorias, coleção premium | `index.html` |
 | Como funciona (benefícios, tipos, jornada, garantias, FAQ) | `como-funciona.html` |
-| Assinatura anual com calculadora de economia | `precos.html`: **sem assinatura**, taxa por troca (R$ 15/noite, mín. R$ 49, máx. R$ 290; fundador: 1ª troca sem taxa) |
+| Assinatura anual com calculadora de economia | `precos.html`: **sem assinatura**, taxa fixa de R$ 100 por troca, paga por quem viaja (fundador: 1ª troca sem taxa) |
 | GuestPoints | `swappoints.html` (SwapPoints, mesma lógica, fórmula própria e pública) |
 | Garantias (caução, danos, cancelamento, conformidade) | `garantias.html` |
 | Collection (casas de alto padrão) | `selecao.html` (SWAP Seleção) |
@@ -109,8 +109,8 @@ preencha `SWAP.cfg.redes` em `swap/assets/swap.js`: os ícones aparecem sozinhos
 - [ ] **Condomínios**: orientar o membro a checar a convenção. Há decisões do STJ permitindo que convenções
       restrinjam hospedagem de curta duração.
 - [ ] **CDC**: regras claras de reembolso da taxa (já estão no site e nos termos: devolução integral se o
-      anfitrião cancelar ou se o hóspede cancelar com 14 dias ou mais). Avaliar se a retenção da taxa em
-      cancelamento tardio do hóspede é proporcional (art. 51, IV).
+      anfitrião cancelar ou se o hóspede cancelar com 14 dias ou mais). Retenção da taxa em cancelamento
+      do hóspede com menos de 14 dias: aprovada; deixar a regra visível antes do pagamento.
 - [ ] **LGPD**: registro das operações de tratamento, contrato com cada fornecedor (Supabase, gateway, KYC, e-mail)
       e consentimento específico se usar biometria na verificação.
 - [ ] **Marco Civil**: guardar registros de acesso por 6 meses (art. 15). O Supabase guarda logs; configurar retenção.
@@ -138,7 +138,7 @@ A troca de casas só funciona com **oferta de casas nos destinos certos**. Por i
 
 ### Conteúdo (Instagram, TikTok, YouTube Shorts)
 Três formatos, 4 a 5 publicações por semana:
-1. **“Quanto custaria”**: “Uma semana nesta casa em Trancoso custaria R$ 8.000. Pela SWAP, custou R$ 105 de taxa.”
+1. **“Quanto custaria”**: “Uma semana nesta casa em Trancoso custaria R$ 8.000. Pela SWAP, custou R$ 100 de taxa.”
    (sempre com casas e valores reais, nunca inventados).
 2. **Bastidores da fundação**: decisões, erros e números reais da fila de fundadores.
 3. **Guias curtos**: como preparar a casa, como evitar golpes, o que é troca recíproca.
@@ -157,6 +157,6 @@ perguntas e respostas sobre segurança.
 3. Abrir o CNPJ e decidir o titular da marca; pedir a busca de anterioridade no INPI.
 4. Criar o projeto no Supabase e colar a URL e a chave anon em `swap/assets/swap.js` (ver `backend/README.md`).
 5. Revisar as minutas legais.
-6. Confirmar a taxa (R$ 15 por noite, mínimo R$ 49, máximo R$ 290; Seleção R$ 45 por noite, mínimo R$ 150),
-   a isenção da primeira troca para fundadores e os valores de caução e de cancelamento, todos centralizados em
+6. Taxa aprovada: R$ 100 fixos por troca (inclusive Seleção), sem devolução em cancelamento do hóspede com menos
+   de 14 dias. Ainda a confirmar: a isenção da primeira troca para fundadores e os valores de caução e de cancelamento, todos centralizados em
    `SWAP.cfg`, no início de `swap/assets/swap.js` (e em `exchange_fee_cents` no backend).

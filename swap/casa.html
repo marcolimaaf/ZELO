@@ -4,11 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anúncio · SWAP</title>
-<meta name="claude:search" content="Página de anúncio de uma casa na SWAP, plataforma de troca de casas. Mostra galeria ilustrada, especificações, anfitrião verificado, descrição, comodidades, regras da casa, calendário de disponibilidade e um painel lateral para pedir a troca com cálculo de pontos.">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/swap.css">
+<!-- seo -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SWAP">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Anúncio · SWAP">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://useswap.com.br/casa.html">
+<meta property="og:image" content="https://useswap.com.br/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="site.webmanifest">
+<!-- /seo -->
 </head>
 <body>
 <div class="faixa-demo">Anúncio de demonstração. <a href="cadastro.html">Cadastre a sua casa como membro fundador</a></div>
@@ -48,7 +61,7 @@
       <div class="anuncio">
         <div>
           <div class="specs"><span>${h.tipo}</span><span>${h.quartos} ${h.quartos > 1 ? 'quartos' : 'quarto'}</span><span>${h.camas} ${h.camas > 1 ? 'camas' : 'cama'}</span><span>${h.banheiros} ${h.banheiros > 1 ? 'banheiros' : 'banheiro'}</span><span>até ${h.hospedes} pessoas</span></div>
-          <div class="bloco anfitriao"><div class="avatar" style="background:${a.cor}">${a.nome[0]}</div><div><b style="color:var(--noite)">Quem recebe: ${esc(a.nome)}</b> <span class="tag tag-mata">✓ Verificado</span><p class="small">${esc(a.cidade)} · ${a.trocas} trocas · nota ${String(a.nota).replace('.', ',')} · responde ${a.resposta}% das mensagens · fala ${esc(a.idiomas)}</p></div></div>
+          <div class="bloco anfitriao"><div class="avatar" style="background:${a.cor}">${a.nome[0]}</div><div><b style="color:var(--noite)">Quem recebe: ${esc(a.nome)}</b> <span class="tag">Perfil de exemplo</span><p class="small">${esc(a.cidade)} · fala ${esc(a.idiomas)}. Nos anúncios reais aparecem aqui a verificação de identidade, o número de trocas, a nota e o tempo de resposta.</p></div></div>
           <div class="bloco"><h2>Sobre a casa</h2><p style="color:var(--texto)">${esc(h.desc)}</p></div>
           <div class="bloco"><h2>Comodidades</h2><div class="comodidades">${h.comod.map((c) => `<span>${S.comodidades[c][0]}</span>`).join('')}</div></div>
           <div class="bloco"><h2>Regras da casa</h2><ul class="lista-check">${REGRAS.concat(h.comod.includes('pet') ? ['Pets são bem-vindos (combinar porte)'] : ['Pets não são permitidos']).map((r) => `<li>${r}</li>`).join('')}</ul></div>

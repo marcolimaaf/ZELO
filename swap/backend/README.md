@@ -17,21 +17,27 @@ supabase/
     test_fluxos.sql               62 testes de ponta a ponta das regras de negócio
 ```
 
-## Colocar no ar (cerca de 15 minutos)
+## Colocar no ar (cerca de 10 minutos)
 
-1. Crie um projeto em supabase.com, região **South America (São Paulo)**.
-2. No projeto, abra **SQL Editor** e rode os três arquivos de `migrations/`, na ordem.
-   (Ou, com a CLI: `supabase link --project-ref <ref>` e `supabase db push`.)
-3. Em **Project Settings → API**, copie a **Project URL** e a chave **anon public**.
-4. Em `swap/assets/swap.js`, preencha:
+1. Crie uma conta em supabase.com e um projeto novo, região **South America (São Paulo)**, plano Free.
+   Guarde a senha do banco num gerenciador de senhas.
+2. No projeto, abra **SQL Editor → New query**, cole **todo** o conteúdo de `supabase/setup_completo.sql`
+   e clique em **Run**. Deve terminar sem erro ("Success. No rows returned").
+3. Em **Project Settings → API Keys**, copie a **Project URL** e a chave pública
+   (**anon** ou **publishable**, as duas funcionam).
+4. Em `site/assets/swap.js`, preencha:
    ```js
-   SWAP.backend = { url: 'https://<ref>.supabase.co', anonKey: '<chave anon>' };
+   SWAP.backend = { url: 'https://<ref>.supabase.co', anonKey: '<chave pública>' };
    ```
-   A chave anon é pública por desenho: o que protege os dados são as regras de RLS.
-   **Nunca** coloque a chave `service_role` no site.
-5. Em **Authentication → URL Configuration**, cadastre o domínio do site.
+   A chave pública é pública por desenho: o que protege os dados são as regras de RLS.
+   **Nunca** coloque a chave `service_role` ou `secret` no site.
+5. Em **Authentication → URL Configuration**, coloque `https://useswap.com.br` como Site URL.
 6. Pronto: o pré-cadastro (`cadastro.html`), a Seleção, a comunidade e o contato passam a gravar de verdade.
-   Os inscritos aparecem em **Table Editor → waitlist**.
+   Os inscritos aparecem em **Table Editor → waitlist** (dá para exportar em CSV) e as mensagens em
+   **Table Editor → contact_messages**.
+
+`setup_completo.sql` é só a junção dos arquivos de `migrations/`, na ordem. Quem usa a CLI pode rodar
+`supabase link --project-ref <ref>` e `supabase db push` no lugar dos passos 1 e 2.
 
 ## Rotina diária
 

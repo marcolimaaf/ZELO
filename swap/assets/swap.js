@@ -107,7 +107,7 @@
   /* ── Anúncios de demonstração (até o lançamento) ── */
   const H = (id, titulo, cidade, uf, regiao, cena, v, tipo, quartos, camas, banheiros, hospedes, zona, comod, troca, anf, desc) =>
     ({ id, titulo, cidade, uf, regiao, cena, v, tipo, quartos, camas, banheiros, hospedes, zona, comod, troca, anf, desc });
-  const A = (nome, cidade, cor, trocas, nota, idiomas) => ({ nome, cidade, cor, trocas, nota, idiomas, verificado: true, resposta: 90 + (trocas % 10) });
+  const A = (nome, cidade, cor, trocas, nota, idiomas) => ({ nome, cidade, cor, trocas, nota, idiomas, });
   SWAP.casas = [
     H('itacimirim', 'Casa de praia em condomínio', 'Itacimirim', 'BA', 'Nordeste', 'praia', 0, 'Casa', 3, 5, 2, 6, 2, ['wifi', 'ar', 'piscina', 'churrasqueira', 'condominio', 'criancas', 'cozinha', 'garagem'], ['reciproca', 'pontos'], A('Marina', 'Salvador, BA', '#0F5C4F', 4, 5, 'Português, inglês'), 'Casa térrea a 300 metros da praia, em condomínio com portaria 24h. Varanda com rede, piscina privativa e quintal gramado onde as crianças brincam à vontade.'),
     H('praia-do-rosa', 'Casa com vista para a baía', 'Praia do Rosa', 'SC', 'Sul', 'praia', 1, 'Casa', 3, 4, 2, 6, 2, ['wifi', 'vista_mar', 'lareira', 'churrasqueira', 'jardim', 'pet', 'cozinha'], ['reciproca', 'pontos'], A('Rafael', 'Imbituba, SC', '#FF6A4D', 7, 4.9, 'Português, espanhol'), 'No alto do morro, com deck de madeira de frente para a baía. Trilha de 6 minutos até a areia e lareira para as noites de inverno.'),
@@ -138,6 +138,16 @@
     set(k, v) { try { localStorage.setItem('swap:' + k, JSON.stringify(v)); } catch (e) {} },
   };
   SWAP.store = store;
+  /* Canal de chegada (primeiro toque): ?origem=whatsapp, ?utm_source=instagram ou o site que mandou o visitante */
+  (function () {
+    if (store.get('canal', null)) return;
+    const q = new URLSearchParams(location.search);
+    const o = q.get('origem') || q.get('utm_source');
+    let ref = '';
+    try { ref = document.referrer && new URL(document.referrer).hostname; } catch (e) {}
+    const canal = o || (ref && ref !== location.hostname ? ref : '');
+    if (canal) store.set('canal', String(canal).slice(0, 60));
+  })();
   SWAP.favs = () => store.get('favs', []);
   SWAP.toggleFav = (id) => { const f = SWAP.favs(); const i = f.indexOf(id); i < 0 ? f.push(id) : f.splice(i, 1); store.set('favs', f); return i < 0; };
 
@@ -232,7 +242,9 @@
     async rpc(fn, args) {
       const r = await fetch(SWAP.backend.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
         method: 'POST',
-        headers: { apikey: SWAP.backend.anonKey, Authorization: 'Bearer ' + SWAP.backend.anonKey, 'Content-Type': 'application/json' },
+        // Aceita a chave anon (JWT, começa com eyJ) ou a nova chave publishable (sb_publishable_...), que não vai no Authorization.
+        headers: Object.assign({ apikey: SWAP.backend.anonKey, 'Content-Type': 'application/json' },
+          /^eyJ/.test(SWAP.backend.anonKey) ? { Authorization: 'Bearer ' + SWAP.backend.anonKey } : {}),
         body: JSON.stringify(args),
       });
       const body = await r.json().catch(() => ({}));
@@ -243,7 +255,7 @@
       if (!SWAP.api.configurado()) return { previa: true };
       return SWAP.api.rpc('join_waitlist', {
         p_email: d.email, p_nome: d.nome || null, p_cidade: d.cidade || null, p_destino: d.destino || null,
-        p_tem_casa: d.temCasa ?? null, p_ref: d.ref || null, p_dados: d.dados || {},
+        p_tem_casa: d.temCasa ?? null, p_ref: d.ref || null, p_dados: Object.assign({ canal: store.get('canal', null) }, d.dados || {}),
       });
     },
     async enviarContato(d) {

@@ -6,9 +6,9 @@ Documento de trabalho. Status em 14/12/2026.
 
 | Item | Onde | Status |
 |---|---|---|
-| Site completo (21 páginas), no modelo do líder mundial do setor, com identidade própria | `swap/*.html` | Pronto, falta domínio |
-| Logo, símbolo, ícones, imagem de compartilhamento, avatar e capa do YouTube | `swap/brand/` | Pronto |
-| Banco de dados, regras de negócio e testes | `swap/backend/` | Pronto, falta criar o projeto no Supabase |
+| Site completo (21 páginas), no modelo do líder mundial do setor, com identidade própria | `site/` | Pronto, falta publicar (ver `docs/PASSO_A_PASSO.md`) |
+| Logo, símbolo, ícones, imagem de compartilhamento, avatar e capa do YouTube | `site/brand/` | Pronto |
+| Banco de dados, regras de negócio e testes | `backend/` | Pronto, falta criar o projeto no Supabase |
 | Termos de uso, código de conduta e política de privacidade | `termos.html`, `codigo-de-conduta.html`, `privacidade.html` | **Minutas**: revisar e preencher dados da empresa |
 | Fotos reais de casas | — | Em espera (o site usa ilustrações) |
 
@@ -55,15 +55,9 @@ Passo a passo (precisa ser feito por você, com CPF ou CNPJ):
 
 ### Hospedagem do site
 
-Este repositório já publica o site do escritório em `zelodefesa.com.br` (arquivo `CNAME` na raiz), e o
-GitHub Pages aceita **um domínio por repositório**. Opções:
-
-- **Recomendada:** criar um repositório próprio (por exemplo `swap-site`), copiar a pasta `swap/` para a
-  raiz dele, criar um arquivo `CNAME` com `useswap.com.br` e ativar o GitHub Pages.
-- No registro.br, em DNS, apontar o domínio para o GitHub Pages:
-  `A` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 e `CNAME www` → `<usuario>.github.io`.
-- E-mail `contato@useswap.com.br`: Google Workspace ou Zoho Mail (este tem plano gratuito), com os registros
-  MX, SPF, DKIM e DMARC que o provedor indicar.
+O site fica neste repositório privado (`marcolimaaf/useswap`, pasta `site/`) e é publicado pela Cloudflare
+(plano gratuito), que também cuida do DNS e encaminha o e-mail `contato@useswap.com.br`.
+Passo a passo em `docs/PASSO_A_PASSO.md`.
 
 ## 3. Marca no INPI
 
@@ -88,9 +82,9 @@ Ordem de preferência para tentar, igual em todas as redes:
 4. @swapcasa
 
 Use o mesmo nome em Instagram, TikTok, YouTube, Threads, LinkedIn (página da empresa) e X. Quando criar,
-preencha `SWAP.cfg.redes` em `swap/assets/swap.js`: os ícones aparecem sozinhos no rodapé do site.
+preencha `SWAP.cfg.redes` em `site/assets/swap.js`: os ícones aparecem sozinhos no rodapé do site.
 
-**Imagens prontas em `swap/brand/`:** `avatar-1080.png` (foto de perfil, funciona recortada em círculo),
+**Imagens prontas em `site/brand/`:** `avatar-1080.png` (foto de perfil, funciona recortada em círculo),
 `youtube-capa.png` (2560 × 1440, com conteúdo dentro da área segura), `og.png` (prévia de links).
 
 **Bio sugerida (até 150 caracteres):**
@@ -152,11 +146,13 @@ perguntas e respostas sobre segurança.
 
 ## 7. Próximos passos que dependem de você
 
+O roteiro completo, na ordem e com o que clicar, está em **`docs/PASSO_A_PASSO.md`**. Em resumo:
+
 1. Registrar **useswap.com.br** no registro.br (opcional: swapcasa.com.br como proteção).
-2. Criar os perfis **@useswap** nas redes (ou o próximo disponível da lista).
-3. Abrir o CNPJ e decidir o titular da marca; pedir a busca de anterioridade no INPI.
-4. Criar o projeto no Supabase e colar a URL e a chave anon em `swap/assets/swap.js` (ver `backend/README.md`).
-5. Revisar as minutas legais.
-6. Taxa aprovada: R$ 100 fixos por troca (inclusive Seleção), sem devolução em cancelamento do hóspede com menos
-   de 14 dias. Ainda a confirmar: a isenção da primeira troca para fundadores e os valores de caução e de cancelamento, todos centralizados em
-   `SWAP.cfg`, no início de `swap/assets/swap.js` (e em `exchange_fee_cents` no backend).
+2. Cloudflare: DNS, publicação do site e e-mail contato@.
+3. Supabase: colar `backend/supabase/setup_completo.sql` e a chave pública em `site/assets/swap.js`.
+4. Criar os perfis **@useswap** e seguir `marketing/KIT_LANCAMENTO.md`.
+5. Em paralelo: CNPJ, marca no INPI, revisão das minutas, seguro e gateway (seção 5).
+6. Confirmar a isenção da primeira troca para fundadores (o site e o kit já prometem) e os valores de
+   caução e de cancelamento, centralizados em `SWAP.cfg`, no início de `site/assets/swap.js`
+   (e em `exchange_fee_cents` no backend).
